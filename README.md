@@ -1,118 +1,116 @@
-# 🚇 NYC Day Trip Planner
+# NYC Day Trip Planner
 
-> AI-powered NYC day trip optimizer — tech@nyu Engineering Take-Home
+AI-assisted NYC itinerary generator built for the tech@nyu engineering take-home.
 
-Given a plain-text file of NYC locations, the system generates an optimized itinerary with timed stops, realistic transit estimates, operating-hours-aware scheduling, and LLM-written narratives.
+Given a plain-text file with one NYC location per line, the project generates:
+- a print-ready PDF itinerary
+- a Markdown version
+- a JSON version
+- an interactive HTML map
 
 ## Quick Start
 
+### 1. Install dependencies
+
+Same commands on Windows, macOS, and Linux:
+
 ```bash
-# 1. Install dependencies
-pip install -r requirements.txt
-python -m playwright install chromium
+uv sync
+uv run python -m playwright install chromium
+```
 
-# 2. Copy and configure .env
+### 2. Configure environment variables
+
+Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+macOS / Linux:
+
+```bash
 cp .env.example .env
-# Add your OpenRouter API key (required)
-# Google Maps and OpenWeatherMap keys are optional (fallbacks exist)
-
-# 3. Plan a single trip (interactive CLI)
-python plan.py
-# ...or specify a file directly:
-python plan.py email_ready_samples/test1.txt
-
-# 4. Generate all 4 test outputs at once
-python run_tests.py
 ```
 
-## Output Structure
+Optional keys:
+- `OPENROUTER_API_KEY` for LLM narratives and meal suggestions
+- `GOOGLE_MAPS_API_KEY` for better geocoding and transit data
+- `OPENWEATHER_API_KEY` for live weather
 
-Each test produces four files in `/out/test<N>/`:
+The planner still runs without all of them, but output quality is better with keys set.
 
-| File | Description |
-|------|-------------|
-| `plan.pdf` | **Beautiful, print-ready PDF** with MTA-styled dark theme and timeline layout |
-| `plan.md` | Human-readable Markdown itinerary with times, addresses, descriptions, and transit |
-| `plan.json` | Machine-readable structured data (Pydantic-serialized) |
-| `map.html` | Interactive Leaflet map with MTA-styled markers and route lines (open in browser) |
+## Single Trip Usage
 
-## Architecture
+The same command works on Windows, macOS, and Linux:
 
-```
-Input .txt → Geocode → Place Details → Transit Matrix → Route Optimizer → Scheduler → LLM Narrator → Output
+```bash
+uv run python cli.py email_ready_samples/test1.txt out/test1-plan.pdf
 ```
 
-| Step | Primary | Fallback |
-|------|---------|----------|
-| Geocoding | Google Maps Geocoding API | Hardcoded lat/lng for all 20 sample locations |
-| Operating Hours | Google Places API (New) | Hardcoded hours for all 20 locations |
-| Transit Times | Google Maps Routes API | Haversine + NYC avg speeds + 1.3× grid correction |
-| Route Optimization | OR-Tools VRPTW | Brute-force (≤8 stops), then NN+2-opt |
-| Narratives | Claude Sonnet 4.6 (OpenRouter) | Llama 3.3 70B (free tier) |
-| Weather | OpenWeatherMap | Skip gracefully |
+That command generates the PDF at `out/test1-plan.pdf`.
 
-## Tech Stack
+If you also want the Markdown, JSON, and HTML map next to the PDF:
 
-| Component | Technology |
-|-----------|-----------|
-| Language | Python 3.12+ |
-| API Framework | FastAPI |
-| Models | Pydantic v2 |
-| Route Optimization | OR-Tools (Google) |
-| Frontend | Vanilla HTML/CSS/JS |
-| Maps | Leaflet.js |
-| LLM | OpenRouter (multi-model) |
-
-## Project Structure
-
-```
-tech-at-nyu/
-├── backend/
-│   ├── main.py              # FastAPI app + routes
-│   ├── config.py            # Pydantic Settings
-│   ├── models.py            # All data models
-│   ├── services/
-│   │   ├── geocoding.py     # Google Maps + hardcoded fallback
-│   │   ├── places.py        # Operating hours + metadata
-│   │   ├── routing.py       # Transit times + haversine fallback
-│   │   ├── optimizer.py     # OR-Tools / brute-force / NN+2-opt
-│   │   ├── scheduler.py     # Time-aware scheduling + meals
-│   │   ├── llm.py           # OpenRouter client
-│   │   ├── weather.py       # OpenWeatherMap
-│   │   └── pipeline.py      # Full orchestration
-│   ├── output/
-│   │   ├── markdown.py      # plan.md generator
-│   │   ├── json_out.py      # plan.json generator
-│   │   └── html_map.py      # Interactive Leaflet map
-│   └── tests/
-│       ├── test_optimizer.py
-│       └── test_scheduler.py
-├── frontend/                # Vanilla HTML/CSS/JS (MTA design system)
-├── email_ready_samples/     # Provided test .txt files
-├── out/                     # Generated outputs
-├── plan.py                  # CLI tool (single trip)
-├── run_tests.py             # Batch: generate all 4 test outputs
-├── approach.md              # 1-page approach summary
-└── requirements.txt
+```bash
+uv run python cli.py email_ready_samples/test1.txt out/test1-plan.pdf --save-md
 ```
 
-## API Keys
+## Interactive Prompt Behavior
 
-| Key | Required | Source |
-|-----|----------|--------|
-| `OPENROUTER_API_KEY` | ✅ Yes | [openrouter.ai/keys](https://openrouter.ai/keys) |
-| `GOOGLE_MAPS_API_KEY` | Optional | [Google Cloud Console](https://console.cloud.google.com/) |
-| `OPENWEATHER_API_KEY` | Optional | [openweathermap.org](https://openweathermap.org/) |
+If you do not pass trip details on the command line, the CLI asks in the terminal for:
+- trip date
+- start time
+- end time
+- group size
+- budget
 
-The system works without Google Maps or OpenWeatherMap keys — hardcoded fallback data exists for all 20 sample locations.
+If you press Enter to skip, it explicitly falls back to defaults:
+- date: today
+- start time: `09:00`
+- end time: `21:00`
+- group size: `1`
+- budget: no cap
 
-## API Endpoints
+Example with everything supplied up front:
 
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/` | Interactive web app |
-| `POST` | `/api/plan` | Generate plan from JSON request |
-| `POST` | `/api/plan/upload` | Generate plan from uploaded .txt file |
-| `GET` | `/api/samples` | List available sample files |
-| `GET` | `/api/weather` | Current NYC weather |
-| `GET` | `/api/health` | Health check |
+```bash
+uv run python cli.py email_ready_samples/test1.txt out/test1-plan.pdf --date 2026-04-19 --start 10:00 --end 18:30 --group 4 --budget 25 --save-md
+```
+
+## Batch Sample Run
+
+Generate the sample outputs under `out/test1` through `out/test4`:
+
+```bash
+uv run python run_tests.py
+```
+
+Also render PDFs for each sample:
+
+```bash
+uv run python run_tests.py --pdf
+```
+
+## Output Files
+
+For a saved run, you may see:
+- `plan.pdf`: print-ready itinerary
+- `plan.md`: readable itinerary text
+- `plan.json`: structured machine-readable output
+- `map.html`: interactive route map
+
+## Project Entry Points
+
+- `cli.py`: main interactive CLI
+- `run_tests.py`: batch runner for provided sample inputs
+- `pipeline.py`: orchestration layer
+- `scheduler.py`: time-aware scheduling and validation
+- `output_generators.py`: PDF, Markdown, JSON, and map rendering
+
+## Notes
+
+- The PDF now includes an explicit trip date, labeled weather, and transit connectors between stops.
+- The CLI does not assume a fixed 9-to-9 window unless the user skips the timing prompts.
+- Forward-slash paths like `email_ready_samples/test1.txt` work across Windows, macOS, and Linux.
+- `uv sync` is the preferred setup path because it avoids OS-specific activation steps.
