@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_3222d0122ff25a888c7980f7d411f7eb {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    <style>
+  body { margin:0; padding:0; font-family: "Helvetica Neue", Inter, sans-serif; background:#1A1A2E; }
+  .nyc-header {
+    background: linear-gradient(135deg, #16213E 0%, #0F3460 100%);
+    color: #EAEAEA; padding: 20px 24px; border-bottom: 3px solid #D82233;
+  }
+  .nyc-header h1 { margin:0; font-size:1.5rem; font-weight:700; letter-spacing:-0.5px; }
+  .nyc-header .subtitle { color:#A0A0B0; font-size:0.85rem; margin-top:4px; }
+  .folium-map { height: calc(100vh - 80px) !important; }
+  .leaflet-popup-content { font-family: "Helvetica Neue", sans-serif; min-width: 200px; margin: 12px; }
+  .popup-order { display:inline-flex; align-items:center; justify-content:center;
+    width:28px; height:28px; border-radius:50%; background:#D82233; color:white;
+    font-weight:700; font-size:14px; margin-right:8px; vertical-align:middle; }
+  .popup-name { font-weight:700; font-size:15px; color:#1A1A2E; vertical-align:middle; }
+  .popup-time { color:#666; font-size:13px; margin-top:6px; font-family:"JetBrains Mono", monospace; }
+  .popup-address { color:#888; font-size:12px; margin-top:4px; }
+  .popup-desc { color:#444; font-size:12px; margin-top:6px; line-height:1.4; }
+  .popup-transit { margin-top:8px; padding-top:8px; border-top:1px solid #eee;
+    font-size:12px; color:#0062CF; }
+  .mta-marker { display:flex; align-items:center; justify-content:center;
+    width:32px; height:32px; border-radius:50%; color:white; font-weight:700;
+    font-size:14px; border:3px solid white; box-shadow:0 2px 8px rgba(0,0,0,0.3); }
+  .nyc-legend { position: fixed; bottom:20px; right:20px;
+    background: rgba(26,26,46,0.95); backdrop-filter: blur(10px);
+    border-radius: 12px; padding: 16px; font-size:12px; color:#EAEAEA;
+    z-index: 1000; border: 1px solid rgba(255,255,255,0.1); }
+  .nyc-legend h3 { margin:0 0 8px 0; font-size:13px; color:#F6BC26; font-weight:700; }
+  .legend-item { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
+  .legend-dot { width:10px; height:10px; border-radius:50%; }
+  @media print { .nyc-header { background:white; color:black; }
+    .folium-map { height: 600px !important; } .nyc-legend { display:none; } }
+</style>
+    <div class="nyc-header"><h1>🚇 A Day in Manhattan</h1><div class="subtitle">Interactive route map · 3 stops</div></div>
+    <div class="nyc-legend"><h3>Transit Modes</h3><div class="legend-item"><div class="legend-dot" style="background:#009952"></div><span>🚶 Walking</span></div><div class="legend-item"><div class="legend-dot" style="background:#0062CF"></div><span>🚇 Subway</span></div><div class="legend-item"><div class="legend-dot" style="background:#9A38A1"></div><span>🚗 Rideshare</span></div></div>
+    
+            <div class="folium-map" id="map_3222d0122ff25a888c7980f7d411f7eb" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_3222d0122ff25a888c7980f7d411f7eb = L.map(
+                "map_3222d0122ff25a888c7980f7d411f7eb",
+                {
+                    center: [40.7128, -74.006],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_3222d0122ff25a888c7980f7d411f7eb);
+
+            
+
+        
+    
+            var tile_layer_3d2e570b39a54fed648a9558f7796536 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_3d2e570b39a54fed648a9558f7796536.addTo(map_3222d0122ff25a888c7980f7d411f7eb);
+        
+    
+            var marker_c3d6f6ec972e538a8cd63b65c2b7a9ab = L.marker(
+                [40.70293119999999, -74.0153603],
+                {
+}
+            ).addTo(map_3222d0122ff25a888c7980f7d411f7eb);
+        
+    
+            var div_icon_4b0d6b18c64ec2e9d317dd903a4c50ac = L.divIcon({
+  "html": "\u003cdiv class=\"mta-marker\" style=\"background:#D82233\"\u003e2\u003c/div\u003e",
+  "iconSize": [32, 32],
+  "iconAnchor": [16, 16],
+  "className": "empty",
+});
+        
+    
+        var popup_c98253599e74c3d8df26d8e55f8de4d3 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_c4e937faab15cfda18fac0ca96806c7b = $(`<div id="html_c4e937faab15cfda18fac0ca96806c7b" style="width: 100.0%; height: 100.0%;"><div class="stop-popup"><div><span class="popup-order">2</span><span class="popup-name">Battery Park</span></div><div class="popup-time">🕐 09:45 – 11:09 (84 min)</div><div class="popup-address">📍 The Battery, New York, NY 10004, USA</div><div class="popup-desc">This 25-acre green tip of Manhattan is your front-row seat to the Statue of Liberty, Ellis Island, and the whole Upper N...</div><div class="popup-transit">→ subway · 11 min to next stop</div></div></div>`)[0];
+                popup_c98253599e74c3d8df26d8e55f8de4d3.setContent(html_c4e937faab15cfda18fac0ca96806c7b);
+            
+        
+
+        marker_c3d6f6ec972e538a8cd63b65c2b7a9ab.bindPopup(popup_c98253599e74c3d8df26d8e55f8de4d3)
+        ;
+
+        
+    
+    
+                marker_c3d6f6ec972e538a8cd63b65c2b7a9ab.setIcon(div_icon_4b0d6b18c64ec2e9d317dd903a4c50ac);
+            
+    
+            var marker_6176566c9b11ca1ce30e79383ecbe4fc = L.marker(
+                [40.7060675, -74.0089046],
+                {
+}
+            ).addTo(map_3222d0122ff25a888c7980f7d411f7eb);
+        
+    
+            var div_icon_0d35bdd2d55c58982f14ad2b2a6e1156 = L.divIcon({
+  "html": "\u003cdiv class=\"mta-marker\" style=\"background:#D82233\"\u003e3\u003c/div\u003e",
+  "iconSize": [32, 32],
+  "iconAnchor": [16, 16],
+  "className": "empty",
+});
+        
+    
+        var popup_b60dd80d5caf3215fe3142db9a713922 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_0f52f9ef4c3926bfa3e6b478ae7a17df = $(`<div id="html_0f52f9ef4c3926bfa3e6b478ae7a17df" style="width: 100.0%; height: 100.0%;"><div class="stop-popup"><div><span class="popup-order">3</span><span class="popup-name">Wall Street</span></div><div class="popup-time">🕐 11:20 – 12:02 (42 min)</div><div class="popup-address">📍 Wall St, New York, NY, USA</div><div class="popup-desc">This narrow, canyon-like street is where the Dutch literally built a wall to keep out the British, and now it's where th...</div><div class="popup-transit">→ walk · 9 min to next stop</div></div></div>`)[0];
+                popup_b60dd80d5caf3215fe3142db9a713922.setContent(html_0f52f9ef4c3926bfa3e6b478ae7a17df);
+            
+        
+
+        marker_6176566c9b11ca1ce30e79383ecbe4fc.bindPopup(popup_b60dd80d5caf3215fe3142db9a713922)
+        ;
+
+        
+    
+    
+                marker_6176566c9b11ca1ce30e79383ecbe4fc.setIcon(div_icon_0d35bdd2d55c58982f14ad2b2a6e1156);
+            
+    
+            var marker_28d83afafa1c9470bdf9580332b6544d = L.marker(
+                [40.7063424, -74.0029873],
+                {
+}
+            ).addTo(map_3222d0122ff25a888c7980f7d411f7eb);
+        
+    
+            var div_icon_caba90e2e5b8b2cb4beb28558542da58 = L.divIcon({
+  "html": "\u003cdiv class=\"mta-marker\" style=\"background:#D82233\"\u003e5\u003c/div\u003e",
+  "iconSize": [32, 32],
+  "iconAnchor": [16, 16],
+  "className": "empty",
+});
+        
+    
+        var popup_bb4914b11bd2c8c04e4ac7571e6b2c3b = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_156acddd7a03c0eb874aa6fcce483d15 = $(`<div id="html_156acddd7a03c0eb874aa6fcce483d15" style="width: 100.0%; height: 100.0%;"><div class="stop-popup"><div><span class="popup-order">5</span><span class="popup-name">South Street Seaport</span></div><div class="popup-time">🕐 12:56 – 15:01 (125 min)</div><div class="popup-address">📍 South St, New York, NY, USA</div><div class="popup-desc">The Seaport has quietly become one of lower Manhattan's coolest neighborhoods, with the cobblestone Fulton Street blocks...</div></div></div>`)[0];
+                popup_bb4914b11bd2c8c04e4ac7571e6b2c3b.setContent(html_156acddd7a03c0eb874aa6fcce483d15);
+            
+        
+
+        marker_28d83afafa1c9470bdf9580332b6544d.bindPopup(popup_bb4914b11bd2c8c04e4ac7571e6b2c3b)
+        ;
+
+        
+    
+    
+                marker_28d83afafa1c9470bdf9580332b6544d.setIcon(div_icon_caba90e2e5b8b2cb4beb28558542da58);
+            
+    
+            var poly_line_a3e36cc0b9a9818ee96ec770653b75ea = L.polyline(
+                [[40.70293119999999, -74.0153603], [40.7060675, -74.0089046]],
+                {"bubblingMouseEvents": true, "color": "#0062CF", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#0062CF", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_3222d0122ff25a888c7980f7d411f7eb);
+        
+    
+            map_3222d0122ff25a888c7980f7d411f7eb.fitBounds(
+                [[40.70293119999999, -74.0153603], [40.7060675, -74.0089046], [40.7063424, -74.0029873]],
+                {"padding": [40, 40]}
+            );
+        
+</script>
+</html>

@@ -4,7 +4,7 @@
       "day_number": 1,
       "date": null,
       "title": "A Day in Brooklyn",
-      "summary": "Brooklyn is an entire universe packed into one borough, and this itinerary takes you from cobblestoned waterfront glamour in DUMBO all the way down to the salty, sun-soaked shores of Coney Island — with a lush park and a little taste of Russia sandwiched in between. You'll cover art, nature, borscht, and boardwalk rides all in one glorious day, proving that Manhattan is wildly overrated. Lace up your walking shoes, charge your phone, and prepare to fall embarrassingly in love with Kings County.",
+      "summary": "This Brooklyn day trip takes you on a journey from cobblestoned waterfront charm to sandy seaside nostalgia, hitting four wildly different neighborhoods that prove Brooklyn is basically its own city. You'll go from Instagram-famous bridge views and artisan coffee in DUMBO to the wild, old-world energy of Brighton Beach's Russian boardwalk culture, capped off with the glorious kitsch of Coney Island. Lace up your walking shoes, bring cash for pierogies, and get ready for a borough that'll make you wonder why you ever bother with Manhattan.",
       "stops": [
         {
           "order": 1,
@@ -16,7 +16,7 @@
             "category": null,
             "operating_hours": null,
             "rating": null,
-            "description": "A beloved DUMBO neighborhood staple with a relaxed, artsy vibe serving hearty American brunch fare in a converted warehouse space with exposed brick and warm lighting.\n💡 Tip: Arrive right when they open to snag a table without a wait — weekends fill up fast. Order the shakshuka or the French toast, both are crowd favorites that keep you full for a long morning of walking.",
+            "description": "A beloved DUMBO neighborhood staple with a relaxed, art-filled vibe serving hearty brunch and breakfast dishes with locally sourced ingredients. Their eggs dishes and French toast are crowd favorites.\n💡 Tip: Arrive right when they open to snag a table without a wait — weekend mornings fill up fast. Ask for a seat near the back for a quieter, cozier experience.",
             "place_id": null,
             "is_outdoor": false,
             "typical_visit_duration_minutes": 45,
@@ -31,7 +31,7 @@
           "departure_time": "09:45",
           "duration_minutes": 45,
           "transit_to_next": null,
-          "description": "A beloved DUMBO neighborhood staple with a relaxed, artsy vibe serving hearty American brunch fare in a converted warehouse space with exposed brick and warm lighting.\n💡 Tip: Arrive right when they open to snag a table without a wait — weekends fill up fast. Order the shakshuka or the French toast, both are crowd favorites that keep you full for a long morning of walking.",
+          "description": "A beloved DUMBO neighborhood staple with a relaxed, art-filled vibe serving hearty brunch and breakfast dishes with locally sourced ingredients. Their eggs dishes and French toast are crowd favorites.\n💡 Tip: Arrive right when they open to snag a table without a wait — weekend mornings fill up fast. Ask for a seat near the back for a quieter, cozier experience.",
           "is_meal_stop": true,
           "meal_type": "breakfast",
           "skipped": false,
@@ -85,16 +85,16 @@
                 "is_closed": false
               }
             },
-            "rating": 4.7,
-            "description": "Visitors explore cobblestone streets lined with converted warehouses, independent galleries, and boutiques while taking in iconic views of the Manhattan Bridge and Brooklyn Bridge framed by the archways on Washington Street.",
+            "rating": 4.6,
+            "description": "A former industrial waterfront neighborhood under the Manhattan and Brooklyn Bridges, now home to cobblestone streets, art galleries, tech companies, and the iconic framed view of the Manhattan Bridge along Washington Street.",
             "place_id": "ChIJ-7A-bzFawokRw8mvHCzZsc4",
             "is_outdoor": true,
             "typical_visit_duration_minutes": 120,
             "photo_url": null,
             "estimated_admission_cost_usd": 0.0,
-            "photo_highlight": "Washington Street between Water and Front Streets, where the Manhattan Bridge towers perfectly frame the cobblestone road",
+            "photo_highlight": "The Manhattan Bridge perfectly framed between buildings at the intersection of Washington and Water Streets",
             "wheelchair_accessible": true,
-            "rainy_day_friendly": false,
+            "rainy_day_friendly": true,
             "enrichment_source": "llm_enrichment"
           },
           "arrival_time": "09:45",
@@ -104,12 +104,12 @@
             "origin": "DUMBO",
             "destination": "Prospect Park",
             "mode": "subway",
-            "duration_minutes": 35,
+            "duration_minutes": 34,
             "distance_km": 7.267,
             "instructions": "",
             "is_estimated": false
           },
-          "description": "Tucked under the Manhattan and Brooklyn Bridges, DUMBO is where Instagram was basically invented — that shot down Washington Street with the Manhattan Bridge perfectly framed between the cobblestone buildings is worth every tourist elbow you'll throw to get it. Beyond the photo ops, the neighborhood is packed with excellent coffee shops, the Brooklyn Bridge Park piers, and Jane's Carousel spinning elegantly in its glass pavilion right on the waterfront. The views of lower Manhattan from here are genuinely jaw-dropping, especially in the soft morning light.\n💡 Tip: Get there right at 9am before the tour groups descend — Washington Street is blissfully empty and the light is perfect for that iconic bridge shot.",
+          "description": "DUMBO — Down Under the Manhattan Bridge Overpass — is where you get that iconic shot of the Manhattan Bridge perfectly framed by Washington Street, but it's so much more than a photo op. The neighborhood's converted brick warehouses now house galleries, boutiques, and some of the city's best coffee spots, all set against the roaring backdrop of the bridge overhead and sweeping East River views from Brooklyn Bridge Park.\n💡 Tip: Hit the intersection of Washington and Water Streets early (you're already there at 9am — perfect!) before the influencer crowd rolls in, then grab a coffee and a kouign-amann from Almondine Bakery on Water Street to fuel the morning.",
           "is_meal_stop": false,
           "meal_type": null,
           "skipped": false,
@@ -118,14 +118,14 @@
         {
           "order": 3,
           "location": {
-            "name": "Lea",
-            "address": "1022 Cortelyou Rd, Brooklyn, NY 11218",
+            "name": "Olmsted",
+            "address": "659 Vanderbilt Ave, Brooklyn, NY 11238",
             "coordinates": null,
             "borough": null,
             "category": null,
             "operating_hours": null,
             "rating": null,
-            "description": "A cozy Italian neighborhood restaurant near Prospect Park serving wood-fired pizzas, fresh pastas, and seasonal small plates in a warm, intimate setting.\n💡 Tip: The wood-fired pizza Margherita is deceptively simple but outstanding — don't overlook it for something fancier. Ask for a seat near the window for the best light and people-watching on Cortelyou Road.",
+            "description": "A acclaimed farm-to-table restaurant on the edge of Prospect Park with a gorgeous backyard garden. The seasonal menu features creative, vegetable-forward dishes that change regularly.\n💡 Tip: Request a table in the backyard garden — they actually grow some of their own produce back there. Lunch service is less crowded and more affordable than dinner, and reservations are easier to get.",
             "place_id": null,
             "is_outdoor": false,
             "typical_visit_duration_minutes": 45,
@@ -136,11 +136,11 @@
             "rainy_day_friendly": false,
             "enrichment_source": "default"
           },
-          "arrival_time": "12:20",
-          "departure_time": "13:05",
+          "arrival_time": "12:19",
+          "departure_time": "13:04",
           "duration_minutes": 45,
           "transit_to_next": null,
-          "description": "A cozy Italian neighborhood restaurant near Prospect Park serving wood-fired pizzas, fresh pastas, and seasonal small plates in a warm, intimate setting.\n💡 Tip: The wood-fired pizza Margherita is deceptively simple but outstanding — don't overlook it for something fancier. Ask for a seat near the window for the best light and people-watching on Cortelyou Road.",
+          "description": "A acclaimed farm-to-table restaurant on the edge of Prospect Park with a gorgeous backyard garden. The seasonal menu features creative, vegetable-forward dishes that change regularly.\n💡 Tip: Request a table in the backyard garden — they actually grow some of their own produce back there. Lunch service is less crowded and more affordable than dinner, and reservations are easier to get.",
           "is_meal_stop": true,
           "meal_type": "lunch",
           "skipped": false,
@@ -159,56 +159,56 @@
             "category": "park",
             "operating_hours": {
               "monday": {
-                "open_time": "00:00:00",
-                "close_time": "23:59:00",
+                "open_time": "05:00:00",
+                "close_time": "01:00:00",
                 "is_closed": false
               },
               "tuesday": {
-                "open_time": "00:00:00",
-                "close_time": "23:59:00",
+                "open_time": "05:00:00",
+                "close_time": "01:00:00",
                 "is_closed": false
               },
               "wednesday": {
-                "open_time": "00:00:00",
-                "close_time": "23:59:00",
+                "open_time": "05:00:00",
+                "close_time": "01:00:00",
                 "is_closed": false
               },
               "thursday": {
-                "open_time": "00:00:00",
-                "close_time": "23:59:00",
+                "open_time": "05:00:00",
+                "close_time": "01:00:00",
                 "is_closed": false
               },
               "friday": {
-                "open_time": "00:00:00",
-                "close_time": "23:59:00",
+                "open_time": "05:00:00",
+                "close_time": "01:00:00",
                 "is_closed": false
               },
               "saturday": {
-                "open_time": "00:00:00",
-                "close_time": "23:59:00",
+                "open_time": "05:00:00",
+                "close_time": "01:00:00",
                 "is_closed": false
               },
               "sunday": {
-                "open_time": "00:00:00",
-                "close_time": "23:59:00",
+                "open_time": "05:00:00",
+                "close_time": "01:00:00",
                 "is_closed": false
               }
             },
             "rating": 4.8,
-            "description": "Visitors walk, jog, bike, picnic, and enjoy the lake, meadows, and wooded trails across Brooklyn's beloved 585-acre Frederick Law Olmsted-designed park.",
+            "description": "A 585-acre Olmsted and Vaux-designed park in central Brooklyn featuring Brooklyn's only remaining forest, a boathouse, a free zoo, Long Meadow, and the Nethermead, serving as the borough's primary green lung.",
             "place_id": "ChIJQwRohxBbwokRmHrfAMb3ixc",
             "is_outdoor": true,
-            "typical_visit_duration_minutes": 90,
+            "typical_visit_duration_minutes": 120,
             "photo_url": null,
             "estimated_admission_cost_usd": 0.0,
-            "photo_highlight": "Boathouse reflected in the Prospect Park Lake",
+            "photo_highlight": "The Long Meadow viewed from the Endale Arch tunnel exit in early morning light",
             "wheelchair_accessible": true,
             "rainy_day_friendly": false,
             "enrichment_source": "llm_enrichment"
           },
-          "arrival_time": "13:05",
-          "departure_time": "14:35",
-          "duration_minutes": 90,
+          "arrival_time": "13:04",
+          "departure_time": "15:04",
+          "duration_minutes": 120,
           "transit_to_next": {
             "origin": "Prospect Park",
             "destination": "Brighton Beach",
@@ -218,7 +218,7 @@
             "instructions": "",
             "is_estimated": false
           },
-          "description": "Designed by the same duo behind Central Park (Olmsted and Vaux, look them up), Prospect Park is arguably their better work — locals will die on this hill, literally and figuratively. The Long Meadow stretches nearly a mile of open green space, the Boathouse is gorgeous, and the Ravine is Brooklyn's only remaining forest, which feels absolutely surreal to stumble upon mid-borough. On a weekday morning it's peaceful enough to forget that eight million people live nearby.\n💡 Tip: Enter at Grand Army Plaza to walk through the stunning Beaux-Arts arch, then cut through to the Picnic House side for the best meadow views with fewer crowds.",
+          "description": "Designed by the same duo behind Central Park — Olmsted and Vaux — Prospect Park is arguably their better work, with a sprawling 585-acre landscape that includes Brooklyn's only forest, a gorgeous boathouse, and a long meadow where locals actually spread out and breathe. On a weekend you'll find drum circles, pickup soccer games, and families grilling near the Nethermead, giving it an authentic neighborhood energy that Central Park's tourist crowds can't match.\n💡 Tip: Enter through the Grand Army Plaza entrance and walk the perimeter path counterclockwise to hit the boathouse and the waterfall near the Ravine — most visitors miss the forested northeast corner entirely, and it feels like you've stumbled into upstate New York.",
           "is_meal_stop": false,
           "meal_type": null,
           "skipped": false,
@@ -272,31 +272,31 @@
                 "is_closed": false
               }
             },
-            "rating": 4.2,
-            "description": "Visitors stroll the boardwalk, swim at the public beach, and browse Russian and Eastern European shops, restaurants, and markets along Brighton Beach Avenue beneath the elevated subway tracks.",
+            "rating": 4.1,
+            "description": "A public Atlantic Ocean beach adjacent to a densely Russian-speaking neighborhood known as 'Little Odessa,' with outdoor restaurants, food markets, and a lively elevated B/Q subway line running overhead on Brighton Beach Avenue.",
             "place_id": "ChIJ8aoPH0JEwokR_DRDfKT03K0",
             "is_outdoor": true,
-            "typical_visit_duration_minutes": 120,
+            "typical_visit_duration_minutes": 90,
             "photo_url": null,
             "estimated_admission_cost_usd": 0.0,
-            "photo_highlight": "The view looking west along the boardwalk toward Coney Island with the ocean on one side and the neighborhood skyline on the other",
+            "photo_highlight": "The elevated B/Q train tracks casting shadows over Brighton Beach Avenue's outdoor vendors",
             "wheelchair_accessible": true,
             "rainy_day_friendly": false,
             "enrichment_source": "llm_enrichment"
           },
-          "arrival_time": "15:11",
-          "departure_time": "17:11",
-          "duration_minutes": 120,
+          "arrival_time": "15:40",
+          "departure_time": "17:10",
+          "duration_minutes": 90,
           "transit_to_next": {
             "origin": "Brighton Beach",
             "destination": "Coney Island Boardwalk",
             "mode": "subway",
-            "duration_minutes": 14,
+            "duration_minutes": 12,
             "distance_km": 1.938,
             "instructions": "",
             "is_estimated": false
           },
-          "description": "Step off the B or Q train at Brighton Beach and you've essentially teleported to a seaside neighborhood in the former Soviet Union — the signs are in Russian, the bakeries are stacked with black bread and pastries, and the boardwalk babushkas are absolutely not here for your nonsense. Grab lunch at one of the legendary restaurants like Tatiana or Volna, where the portions are obscene and the food is deeply, soulfully delicious. It's one of the most culturally distinct neighborhoods in all of New York City and criminally undervisited by people who don't already live there.\n💡 Tip: Pop into any of the storefronts along Brighton Beach Avenue under the elevated train for cheap, incredible Eastern European deli items — the smoked fish and pickled everything will change your life.",
+          "description": "Welcome to 'Little Odessa,' where the signs are in Cyrillic, the bakeries are stacked floor-to-ceiling with Eastern European pastries, and nobody's pretending this is a trendy destination — and that's exactly the point. The Brighton Beach Avenue strip beneath the elevated B and Q trains is lined with Russian, Ukrainian, and Central Asian grocery stores and cafes where you can load up on smoked fish, black bread, and stuffed dumplings for next to nothing.\n💡 Tip: Duck into any of the M&I International Foods or Tashkent Market for a cheap, spectacular lunch of pelmeni or samsa pastries — skip the sit-down restaurants and eat like a local by grabbing prepared foods from the deli counters.",
           "is_meal_stop": false,
           "meal_type": null,
           "skipped": false,
@@ -351,39 +351,39 @@
               }
             },
             "rating": 4.3,
-            "description": "Visitors stroll the 2.7-mile wooden boardwalk along the Atlantic Ocean, taking in views of the beach, amusement rides, and classic food stands like Nathan's Famous.",
+            "description": "A 2.7-mile wooden boardwalk along the Atlantic Ocean in southern Brooklyn, flanked by amusement parks, Nathan's Famous hot dogs, and a free public beach.",
             "place_id": "ChIJKfufpEBEwokRzBrF-F05LkY",
             "is_outdoor": true,
-            "typical_visit_duration_minutes": 120,
+            "typical_visit_duration_minutes": 90,
             "photo_url": null,
             "estimated_admission_cost_usd": 0.0,
-            "photo_highlight": "View of the Wonder Wheel and Parachute Jump from the boardwalk near KeySpan Park",
+            "photo_highlight": "The Wonder Wheel and Cyclone roller coaster framed from the boardwalk at dusk",
             "wheelchair_accessible": true,
             "rainy_day_friendly": false,
             "enrichment_source": "llm_enrichment"
           },
-          "arrival_time": "17:25",
-          "departure_time": "19:25",
-          "duration_minutes": 120,
+          "arrival_time": "17:22",
+          "departure_time": "18:52",
+          "duration_minutes": 90,
           "transit_to_next": null,
-          "description": "Coney Island is gloriously, defiantly tacky in the best possible way — the Cyclone roller coaster has been rattling riders since 1927, the Wonder Wheel offers sweeping ocean views, and the whole place smells like funnel cake and sunscreen in a way that hits some primal nostalgia nerve. The boardwalk itself stretches for miles and is perfect for a late-afternoon stroll as the crowds thin out and the golden hour light turns everything cinematic. It's part amusement park, part beach, part living museum of old New York, and there is truly nowhere else like it on earth.\n💡 Tip: Nathan's Famous on the corner of Surf and Stillwell is non-negotiable for a hot dog, but skip the long main counter line and order from the smaller window around the side — same dogs, half the wait.",
+          "description": "Coney Island's boardwalk is gloriously, unapologetically tacky in the best possible way — the smell of Nathan's Famous hot dogs mingles with sea air as the vintage Cyclone roller coaster rattles overhead and the Wonder Wheel turns lazily against the sky. The stretch between KeySpan Park and the amusement area feels like a time capsule from mid-century New York, where the Atlantic Ocean is right there and the whole scene is equal parts gritty and joyful.\n💡 Tip: Get a Nathan's Famous hot dog (it's a non-negotiable pilgrimage) and walk west past the main amusement area toward the quieter end of the boardwalk for calmer waves and a great view back at the whole Coney Island skyline — far fewer crowds, same great ocean.",
           "is_meal_stop": false,
           "meal_type": null,
           "skipped": false,
           "estimated_cost_usd": 0.0
         }
       ],
-      "total_transit_minutes": 85,
-      "total_visit_minutes": 540,
+      "total_transit_minutes": 82,
+      "total_visit_minutes": 510,
       "start_time": "09:00",
       "end_time": "21:00",
       "weather": {
         "condition": "cloudy",
-        "temperature_f": 57.16,
+        "temperature_f": 58.91,
         "description": "overcast clouds",
         "icon": "04n",
         "humidity": 82,
-        "wind_speed_mph": 12.59
+        "wind_speed_mph": 11.9
       },
       "triaged_locations": [
         {
@@ -434,13 +434,13 @@
               }
             },
             "rating": 4.4,
-            "description": "Visitors browse and eat their way through dozens of local food vendors selling everything from lobster rolls to ramen burgers along the Williamsburg waterfront every Saturday.",
+            "description": "America's largest weekly open-air food market, held every Saturday on the Williamsburg waterfront with roughly 100 local vendors selling diverse street food alongside views of the Manhattan skyline.",
             "place_id": "ChIJ9-C4sWdZwokRjDucHJ5DepI",
             "is_outdoor": true,
             "typical_visit_duration_minutes": 90,
             "photo_url": null,
             "estimated_admission_cost_usd": 0.0,
-            "photo_highlight": "Food stalls with the Manhattan skyline visible across the East River in the background",
+            "photo_highlight": "The vendor stalls stretching toward the East River with the Manhattan skyline backdrop from the Kent Avenue lawn",
             "wheelchair_accessible": true,
             "rainy_day_friendly": false,
             "enrichment_source": "llm_enrichment"
@@ -462,6 +462,6 @@
     "total_locations_triaged": 1,
     "llm_model_used": "anthropic/claude-sonnet-4.6",
     "transit_data_source": "google_maps",
-    "generation_time_seconds": 43.87
+    "generation_time_seconds": 41.88
   }
 }

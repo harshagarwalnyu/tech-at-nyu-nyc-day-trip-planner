@@ -1,17 +1,33 @@
+# Pinned to latest stable as of April 2026.
+# Verified against PyPI + project release notes on 2026-04-18.
+
 # Core
 pydantic>=2.13.2
 pydantic-settings>=2.13.1
 httpx>=0.28.1
 python-dotenv>=1.2.2
 
-# Optimization
-ortools>=9.15.6755
+# LLM: instructor (validated Pydantic outputs) on top of the OpenAI client,
+# which we point at OpenRouter via base_url.
+instructor>=1.15.1
+openai>=2.32.0
+
+# Persistent LLM response cache (SQLite-backed).
+diskcache>=5.6.3
 
 # Output
-playwright>=1.58.0
+folium>=0.20.0
 jinja2>=3.1.6
 markupsafe>=3.0.3
+playwright>=1.58.0
 
-# Linting
+# CLI polish
+rich>=14.1.0
+
+# Testing
+pytest>=9.0.3
+hypothesis>=6.152.1
+
+# Linting / type checking
 ruff>=0.15.11
 mypy>=1.20.1

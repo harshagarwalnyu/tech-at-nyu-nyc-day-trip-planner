@@ -1,0 +1,335 @@
+{
+  "days": [
+    {
+      "day_number": 1,
+      "date": null,
+      "title": "A Day in Manhattan",
+      "summary": "Kick off your tech@nyu crew's Manhattan adventure at the southern tip of the island, where you'll soak in harbor views, walk the same streets that literally built American capitalism, and fuel up at one of the city's most underrated waterfront dining spots. This lower Manhattan loop is compact enough to keep 12 people together without losing anyone, and packed with enough history and photo ops to fill your camera roll before noon.",
+      "stops": [
+        {
+          "order": 1,
+          "location": {
+            "name": "Financier Patisserie",
+            "address": "62 Stone Street, New York, NY 10004",
+            "coordinates": null,
+            "borough": null,
+            "category": null,
+            "operating_hours": null,
+            "rating": null,
+            "description": "A beloved French patisserie in the heart of the Financial District, known for its buttery pastries, quiches, sandwiches, and excellent coffee. The cozy yet bustling atmosphere makes it a perfect morning stop before hitting Battery Park.\n💡 Tip: For a group of 12, split into smaller clusters when ordering to keep the line moving quickly. The almond croissants sell out fast — arrive before 9am to snag them. Stone Street has outdoor seating where your group can spread out comfortably.",
+            "place_id": null,
+            "is_outdoor": false,
+            "typical_visit_duration_minutes": 45,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 0.0,
+            "photo_highlight": "",
+            "wheelchair_accessible": null,
+            "rainy_day_friendly": false,
+            "enrichment_source": "default",
+            "energy_level": "medium",
+            "group_note": ""
+          },
+          "arrival_time": "09:00",
+          "departure_time": "09:45",
+          "duration_minutes": 45,
+          "transit_to_next": null,
+          "description": "A beloved French patisserie in the heart of the Financial District, known for its buttery pastries, quiches, sandwiches, and excellent coffee. The cozy yet bustling atmosphere makes it a perfect morning stop before hitting Battery Park.\n💡 Tip: For a group of 12, split into smaller clusters when ordering to keep the line moving quickly. The almond croissants sell out fast — arrive before 9am to snag them. Stone Street has outdoor seating where your group can spread out comfortably.",
+          "is_meal_stop": true,
+          "meal_type": "breakfast",
+          "skipped": false,
+          "estimated_cost_usd": 360.0
+        },
+        {
+          "order": 2,
+          "location": {
+            "name": "Battery Park",
+            "address": "The Battery, New York, NY 10004, USA",
+            "coordinates": {
+              "lat": 40.70293119999999,
+              "lng": -74.0153603
+            },
+            "borough": "Manhattan",
+            "category": "park",
+            "operating_hours": {
+              "monday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "tuesday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "wednesday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "thursday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "friday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "saturday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "sunday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              }
+            },
+            "rating": 4.4,
+            "description": "A 25-acre waterfront park at the southern tip of Manhattan offering sweeping views of New York Harbor, the Statue of Liberty, and Ellis Island, with historic fortifications and monuments throughout.",
+            "place_id": "ChIJraKL-BJawokREpxDmF5GcL4",
+            "is_outdoor": true,
+            "typical_visit_duration_minutes": 84,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 0.0,
+            "photo_highlight": "East Coast Memorial eagle sculpture with the Statue of Liberty framed in the background",
+            "wheelchair_accessible": true,
+            "rainy_day_friendly": false,
+            "enrichment_source": "llm_enrichment",
+            "energy_level": "high",
+            "group_note": "Statue of Liberty/Ellis Island ferry tickets must be booked well in advance for groups; the park itself is free and easily accommodates large groups."
+          },
+          "arrival_time": "09:45",
+          "departure_time": "11:09",
+          "duration_minutes": 84,
+          "transit_to_next": {
+            "origin": "Battery Park",
+            "destination": "Wall Street",
+            "mode": "subway",
+            "duration_minutes": 11,
+            "distance_km": 1.283,
+            "instructions": "",
+            "is_estimated": false
+          },
+          "description": "This 25-acre green tip of Manhattan is your front-row seat to the Statue of Liberty, Ellis Island, and the whole Upper New York Bay — no ferry ticket required. Wander past the striking Sphere sculpture (a 9/11 survivor relocated from the World Trade Center plaza) and the East Coast Memorial's granite slabs etched with WWII casualties, and you've already got more history than most cities pack into a museum.\n💡 Tip: For a group of 12, stake out the curved stone seating near the waterfront railing early — it's the perfect spot for a group photo with Lady Liberty in the background before the tourist crowds roll in around 10am.",
+          "is_meal_stop": false,
+          "meal_type": null,
+          "skipped": false,
+          "estimated_cost_usd": 0.0
+        },
+        {
+          "order": 3,
+          "location": {
+            "name": "Wall Street",
+            "address": "Wall St, New York, NY, USA",
+            "coordinates": {
+              "lat": 40.7060675,
+              "lng": -74.0089046
+            },
+            "borough": "Manhattan",
+            "category": "landmark",
+            "operating_hours": {
+              "monday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "tuesday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "wednesday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "thursday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "friday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "saturday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "sunday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              }
+            },
+            "rating": 4.0,
+            "description": "The narrow, canyon-like street in Lower Manhattan that serves as the symbolic heart of American finance, flanked by the NYSE and Federal Hall.",
+            "place_id": "ChIJq8ztWxZawokRAa61A_Ddsiw",
+            "is_outdoor": true,
+            "typical_visit_duration_minutes": 42,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 0.0,
+            "photo_highlight": "Charging Bull sculpture at the intersection of Broadway and Morris Street",
+            "wheelchair_accessible": true,
+            "rainy_day_friendly": false,
+            "enrichment_source": "llm_enrichment",
+            "energy_level": "medium",
+            "group_note": "Street can get very congested on weekday mornings during market hours; the Charging Bull area draws large crowds — arrive early for photos."
+          },
+          "arrival_time": "11:20",
+          "departure_time": "12:02",
+          "duration_minutes": 42,
+          "transit_to_next": {
+            "origin": "Wall Street",
+            "destination": "South Street Seaport",
+            "mode": "walk",
+            "duration_minutes": 9,
+            "distance_km": 0.663,
+            "instructions": "",
+            "is_estimated": false
+          },
+          "description": "This narrow, canyon-like street is where the Dutch literally built a wall to keep out the British, and now it's where the world's financial nervous system hums along behind neoclassical columns. Don't skip the Charging Bull on Broadway or the Fearless Girl statue facing down the NYSE — the architectural contrast between the Federal Hall (where Washington was inaugurated) and the gleaming glass towers around it is genuinely wild.\n💡 Tip: The NYSE floor is closed to public tours, but the exterior steps of Federal Hall are free to climb and make for a killer group shot — plus the building's interior museum is free and takes about 15 minutes, perfect for a quick pitstop with a crowd.",
+          "is_meal_stop": false,
+          "meal_type": null,
+          "skipped": false,
+          "estimated_cost_usd": 0.0
+        },
+        {
+          "order": 4,
+          "location": {
+            "name": "Adrienne's Pizzabar",
+            "address": "54 Stone Street, New York, NY 10004",
+            "coordinates": null,
+            "borough": null,
+            "category": null,
+            "operating_hours": null,
+            "rating": null,
+            "description": "A Financial District institution serving outstanding square Neapolitan-style pizza with a thick, airy crust. They offer a great selection of vegetarian pies loaded with fresh toppings, and the casual, high-energy atmosphere is perfect for a group.\n💡 Tip: Sit outside on Stone Street — the long communal tables easily fit your whole group without any wait for a table. Order the plain square pie and the fresh mozzarella pie; both are vegetarian and the crowd favorites. Avoid the lunch rush between 12–1pm if you can arrive at 11:30am or after 1:30pm.",
+            "place_id": null,
+            "is_outdoor": false,
+            "typical_visit_duration_minutes": 45,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 0.0,
+            "photo_highlight": "",
+            "wheelchair_accessible": null,
+            "rainy_day_friendly": false,
+            "enrichment_source": "default",
+            "energy_level": "medium",
+            "group_note": ""
+          },
+          "arrival_time": "12:11",
+          "departure_time": "12:56",
+          "duration_minutes": 45,
+          "transit_to_next": null,
+          "description": "A Financial District institution serving outstanding square Neapolitan-style pizza with a thick, airy crust. They offer a great selection of vegetarian pies loaded with fresh toppings, and the casual, high-energy atmosphere is perfect for a group.\n💡 Tip: Sit outside on Stone Street — the long communal tables easily fit your whole group without any wait for a table. Order the plain square pie and the fresh mozzarella pie; both are vegetarian and the crowd favorites. Avoid the lunch rush between 12–1pm if you can arrive at 11:30am or after 1:30pm.",
+          "is_meal_stop": true,
+          "meal_type": "lunch",
+          "skipped": false,
+          "estimated_cost_usd": 360.0
+        },
+        {
+          "order": 5,
+          "location": {
+            "name": "South Street Seaport",
+            "address": "South St, New York, NY, USA",
+            "coordinates": {
+              "lat": 40.7063424,
+              "lng": -74.0029873
+            },
+            "borough": "Manhattan",
+            "category": "neighborhood",
+            "operating_hours": {
+              "monday": {
+                "open_time": "10:00:00",
+                "close_time": "21:00:00",
+                "is_closed": false
+              },
+              "tuesday": {
+                "open_time": "10:00:00",
+                "close_time": "21:00:00",
+                "is_closed": false
+              },
+              "wednesday": {
+                "open_time": "10:00:00",
+                "close_time": "21:00:00",
+                "is_closed": false
+              },
+              "thursday": {
+                "open_time": "10:00:00",
+                "close_time": "21:00:00",
+                "is_closed": false
+              },
+              "friday": {
+                "open_time": "10:00:00",
+                "close_time": "22:00:00",
+                "is_closed": false
+              },
+              "saturday": {
+                "open_time": "10:00:00",
+                "close_time": "22:00:00",
+                "is_closed": false
+              },
+              "sunday": {
+                "open_time": "10:00:00",
+                "close_time": "21:00:00",
+                "is_closed": false
+              }
+            },
+            "rating": 4.1,
+            "description": "A historic 11-block district along the East River waterfront blending 19th-century cobblestone streets and tall ships with modern restaurants, shops, and the Pier 17 rooftop venue.",
+            "place_id": "EhtTb3V0aCBTdCwgTmV3IFlvcmssIE5ZLCBVU0EiLiosChQKEgkleibqOlrCiRFTLFC5S1-9YhIUChIJ8_BTUSNawokRZOkHlZpubSI",
+            "is_outdoor": false,
+            "typical_visit_duration_minutes": 125,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 0.0,
+            "photo_highlight": "View of the Brooklyn Bridge from the end of Pier 17 with the tall ship Wavertree docked below",
+            "wheelchair_accessible": true,
+            "rainy_day_friendly": true,
+            "enrichment_source": "llm_enrichment",
+            "energy_level": "low",
+            "group_note": "Great for groups with diverse dining options; Pier 17 rooftop is ticketed for events and can sell out — check schedule in advance."
+          },
+          "arrival_time": "12:56",
+          "departure_time": "15:01",
+          "duration_minutes": 125,
+          "transit_to_next": null,
+          "description": "The Seaport has quietly become one of lower Manhattan's coolest neighborhoods, with the cobblestone Fulton Street blocks lined with solid food options, the Tin Building food hall from Jean-Georges, and the historic tall ships docked right at Pier 17 that you can actually walk up to. The rooftop of Pier 17 has some of the best unobstructed views of the Brooklyn Bridge you'll find anywhere, and it's almost always less crowded than the bridge itself.\n💡 Tip: For feeding 12 people without the chaos of a sit-down reservation, the Tin Building's market-style layout is a lifesaver — everyone can grab something different and regroup at the communal tables, and it won't blow the budget.",
+          "is_meal_stop": false,
+          "meal_type": null,
+          "skipped": false,
+          "estimated_cost_usd": 0.0
+        }
+      ],
+      "total_transit_minutes": 20,
+      "total_visit_minutes": 341,
+      "start_time": "09:00",
+      "end_time": "21:00",
+      "weather": {
+        "condition": "cloudy",
+        "temperature_f": 56.48,
+        "description": "overcast clouds",
+        "icon": "04n",
+        "humidity": 82,
+        "wind_speed_mph": 9.8
+      },
+      "triaged_locations": [],
+      "total_estimated_cost_usd": 754.8,
+      "total_walking_km": 0.66,
+      "accessibility_notes": "",
+      "group_size": 12
+    }
+  ],
+  "metadata": {
+    "total_locations_input": 3,
+    "total_locations_scheduled": 5,
+    "total_locations_triaged": 0,
+    "llm_model_used": "anthropic/claude-sonnet-4.6",
+    "transit_data_source": "google_maps",
+    "generation_time_seconds": 20.74
+  }
+}

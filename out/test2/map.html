@@ -1,358 +1,335 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Day in Manhattan — NYC Day Trip Planner</title>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_9b46736050a783d14a2f6380a65f11c8 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
 
-        body {
-            font-family: "Helvetica Neue", "Inter", -apple-system, sans-serif;
-            background: #1A1A2E;
-            color: #EAEAEA;
-        }
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
 
-        .header {
-            background: linear-gradient(135deg, #16213E 0%, #0F3460 100%);
-            padding: 20px 24px;
-            border-bottom: 3px solid #D82233;
-        }
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
 
-        .header h1 {
-            font-size: 1.5rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
 
-        .header .subtitle {
-            color: #A0A0B0;
-            font-size: 0.85rem;
-            margin-top: 4px;
-        }
-
-        #map {
-            width: 100%;
-            height: calc(100vh - 80px);
-        }
-
-        .stop-popup {
-            font-family: "Helvetica Neue", "Inter", sans-serif;
-            min-width: 200px;
-        }
-
-        .stop-popup .popup-order {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: #D82233;
-            color: white;
-            font-weight: 700;
-            font-size: 14px;
-            margin-right: 8px;
-            vertical-align: middle;
-        }
-
-        .stop-popup .popup-name {
-            font-weight: 700;
-            font-size: 15px;
-            color: #1A1A2E;
-            vertical-align: middle;
-        }
-
-        .stop-popup .popup-time {
-            color: #666;
-            font-size: 13px;
-            margin-top: 6px;
-            font-family: "JetBrains Mono", monospace;
-        }
-
-        .stop-popup .popup-address {
-            color: #888;
-            font-size: 12px;
-            margin-top: 4px;
-        }
-
-        .stop-popup .popup-desc {
-            color: #444;
-            font-size: 12px;
-            margin-top: 6px;
-            line-height: 1.4;
-        }
-
-        .stop-popup .popup-transit {
-            margin-top: 8px;
-            padding-top: 8px;
-            border-top: 1px solid #eee;
-            font-size: 12px;
-            color: #0062CF;
-        }
-
-        .mta-marker {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            color: white;
-            font-weight: 700;
-            font-size: 14px;
-            border: 3px solid white;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-        }
-
-        .legend {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: rgba(26, 26, 46, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 12px;
-            padding: 16px;
-            font-size: 12px;
-            color: #EAEAEA;
-            z-index: 1000;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .legend h3 {
-            font-size: 13px;
-            margin-bottom: 8px;
-            color: #F6BC26;
-        }
-
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 4px;
-        }
-
-        .legend-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-        }
-
-        @media print {
-            .header { background: white; color: black; border-color: black; }
-            #map { height: 600px; }
-            .legend { display: none; }
-        }
-    </style>
+        
 </head>
 <body>
-    <div class="header">
-        <h1>🚇 A Day in Manhattan</h1>
-        <div class="subtitle">Interactive route map · 5 stops</div>
-    </div>
-    <div id="map"></div>
-
-    <div class="legend">
-        <h3>Transit Modes</h3>
-        <div class="legend-item">
-            <div class="legend-dot" style="background: #009952"></div>
-            <span>🚶 Walking</span>
-        </div>
-        <div class="legend-item">
-            <div class="legend-dot" style="background: #0062CF"></div>
-            <span>🚇 Subway</span>
-        </div>
-        <div class="legend-item">
-            <div class="legend-dot" style="background: #9A38A1"></div>
-            <span>🚗 Rideshare</span>
-        </div>
-    </div>
-
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script>
-        const stops = [
-  {
-    "name": "Grand Central Terminal",
-    "lat": 40.7533582,
-    "lng": -73.9768041,
-    "order": 2,
-    "arrival": "09:45",
-    "departure": "10:30",
-    "address": "Grand Central, 89 E 42nd St, New York, NY 10017, USA",
-    "category": "landmark",
-    "is_meal": false,
-    "description": "Grand Central isn't just a train station \u2014 it's a cathedral to the golden age of travel, complete with a ceiling painted...",
-    "duration": 45,
-    "transit_mode": "subway",
-    "transit_time": 11
-  },
-  {
-    "name": "Rockefeller Center",
-    "lat": 40.7587402,
-    "lng": -73.9786736,
-    "order": 3,
-    "arrival": "10:41",
-    "departure": "12:11",
-    "address": "45 Rockefeller Plaza, New York, NY 10111, USA",
-    "category": "landmark",
-    "is_meal": false,
-    "description": "Rockefeller Center is 22 acres of Art Deco swagger right in the heart of midtown, home to NBC Studios, iconic public art...",
-    "duration": 90,
-    "transit_mode": "subway",
-    "transit_time": 9
-  },
-  {
-    "name": "Bryant Park",
-    "lat": 40.7535367,
-    "lng": -73.9829529,
-    "order": 5,
-    "arrival": "13:05",
-    "departure": "14:05",
-    "address": "Bryant Park, New York, NY 10018, USA",
-    "category": "park",
-    "is_meal": false,
-    "description": "Tucked behind the New York Public Library like a secret garden that somehow ended up in the middle of midtown, Bryant Pa...",
-    "duration": 60,
-    "transit_mode": "subway",
-    "transit_time": 9
-  },
-  {
-    "name": "Koreatown",
-    "lat": 40.7477385,
-    "lng": -73.98689379999999,
-    "order": 6,
-    "arrival": "14:14",
-    "departure": "16:14",
-    "address": "Koreatown, New York, NY 10001, USA",
-    "category": "neighborhood",
-    "is_meal": false,
-    "description": "Squeezed onto a single block of 32nd Street between Fifth and Sixth Avenue, NYC's Koreatown punches so far above its wei...",
-    "duration": 120,
-    "transit_mode": "subway",
-    "transit_time": 10
-  },
-  {
-    "name": "Times Square",
-    "lat": 40.7579747,
-    "lng": -73.9855426,
-    "order": 7,
-    "arrival": "16:24",
-    "departure": "17:09",
-    "address": "Manhattan, NY 10036, USA",
-    "category": "landmark",
-    "is_meal": false,
-    "description": "Look, every New Yorker will tell you to avoid Times Square, and every New Yorker secretly finds it at least a little bit...",
-    "duration": 45,
-    "transit_mode": "",
-    "transit_time": 0
+    
+    <style>
+  body { margin:0; padding:0; font-family: "Helvetica Neue", Inter, sans-serif; background:#1A1A2E; }
+  .nyc-header {
+    background: linear-gradient(135deg, #16213E 0%, #0F3460 100%);
+    color: #EAEAEA; padding: 20px 24px; border-bottom: 3px solid #D82233;
   }
-];
-        const polylines = [
-  {
-    "from": [
-      40.7533582,
-      -73.9768041
-    ],
-    "to": [
-      40.7587402,
-      -73.9786736
-    ],
-    "mode": "subway",
-    "color": "#0062CF"
-  },
-  {
-    "from": [
-      40.7535367,
-      -73.9829529
-    ],
-    "to": [
-      40.7477385,
-      -73.98689379999999
-    ],
-    "mode": "subway",
-    "color": "#0062CF"
-  },
-  {
-    "from": [
-      40.7477385,
-      -73.98689379999999
-    ],
-    "to": [
-      40.7579747,
-      -73.9855426
-    ],
-    "mode": "subway",
-    "color": "#0062CF"
-  }
-];
-
-        const map = L.map('map').setView([40.7128, -74.0060], 13);
-
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-            subdomains: 'abcd',
-            maxZoom: 20
-        }).addTo(map);
-
-        // Draw transit polylines
-        const transitColors = {
-            walk: '#009952',
-            subway: '#0062CF',
-            rideshare: '#9A38A1',
-            bus: '#FF6319'
-        };
-
-        polylines.forEach(leg => {
-            L.polyline([leg.from, leg.to], {
-                color: leg.color,
-                weight: 4,
-                opacity: 0.8,
-                dashArray: leg.mode === 'walk' ? '6 4' : null
-            }).addTo(map);
-        });
-
-        // Add stop markers
-        const bounds = [];
-        stops.forEach(stop => {
-            bounds.push([stop.lat, stop.lng]);
-
-            const color = stop.is_meal ? '#F6BC26' : '#D82233';
-            const markerHtml = `<div class="mta-marker" style="background: ${color}">${stop.order}</div>`;
-            const icon = L.divIcon({
-                html: markerHtml,
-                className: '',
-                iconSize: [32, 32],
-                iconAnchor: [16, 16],
-                popupAnchor: [0, -18]
-            });
-
-            const transitInfo = stop.transit_mode
-                ? `<div class="popup-transit">→ ${stop.transit_mode} · ${stop.transit_time} min to next stop</div>`
-                : '';
-
-            const popup = `
-                <div class="stop-popup">
-                    <div>
-                        <span class="popup-order">${stop.order}</span>
-                        <span class="popup-name">${stop.name}</span>
-                    </div>
-                    <div class="popup-time">🕐 ${stop.arrival} – ${stop.departure} (${stop.duration} min)</div>
-                    <div class="popup-address">📍 ${stop.address}</div>
-                    <div class="popup-desc">${stop.description}</div>
-                    ${transitInfo}
-                </div>
-            `;
-
-            L.marker([stop.lat, stop.lng], { icon })
-                .bindPopup(popup, { maxWidth: 280 })
-                .addTo(map);
-        });
-
-        // Fit map to all stops
-        if (bounds.length > 0) {
-            map.fitBounds(bounds, { padding: [40, 40] });
-        }
-    </script>
+  .nyc-header h1 { margin:0; font-size:1.5rem; font-weight:700; letter-spacing:-0.5px; }
+  .nyc-header .subtitle { color:#A0A0B0; font-size:0.85rem; margin-top:4px; }
+  .folium-map { height: calc(100vh - 80px) !important; }
+  .leaflet-popup-content { font-family: "Helvetica Neue", sans-serif; min-width: 200px; margin: 12px; }
+  .popup-order { display:inline-flex; align-items:center; justify-content:center;
+    width:28px; height:28px; border-radius:50%; background:#D82233; color:white;
+    font-weight:700; font-size:14px; margin-right:8px; vertical-align:middle; }
+  .popup-name { font-weight:700; font-size:15px; color:#1A1A2E; vertical-align:middle; }
+  .popup-time { color:#666; font-size:13px; margin-top:6px; font-family:"JetBrains Mono", monospace; }
+  .popup-address { color:#888; font-size:12px; margin-top:4px; }
+  .popup-desc { color:#444; font-size:12px; margin-top:6px; line-height:1.4; }
+  .popup-transit { margin-top:8px; padding-top:8px; border-top:1px solid #eee;
+    font-size:12px; color:#0062CF; }
+  .mta-marker { display:flex; align-items:center; justify-content:center;
+    width:32px; height:32px; border-radius:50%; color:white; font-weight:700;
+    font-size:14px; border:3px solid white; box-shadow:0 2px 8px rgba(0,0,0,0.3); }
+  .nyc-legend { position: fixed; bottom:20px; right:20px;
+    background: rgba(26,26,46,0.95); backdrop-filter: blur(10px);
+    border-radius: 12px; padding: 16px; font-size:12px; color:#EAEAEA;
+    z-index: 1000; border: 1px solid rgba(255,255,255,0.1); }
+  .nyc-legend h3 { margin:0 0 8px 0; font-size:13px; color:#F6BC26; font-weight:700; }
+  .legend-item { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
+  .legend-dot { width:10px; height:10px; border-radius:50%; }
+  @media print { .nyc-header { background:white; color:black; }
+    .folium-map { height: 600px !important; } .nyc-legend { display:none; } }
+</style>
+    <div class="nyc-header"><h1>🚇 A Day in Manhattan</h1><div class="subtitle">Interactive route map · 5 stops</div></div>
+    <div class="nyc-legend"><h3>Transit Modes</h3><div class="legend-item"><div class="legend-dot" style="background:#009952"></div><span>🚶 Walking</span></div><div class="legend-item"><div class="legend-dot" style="background:#0062CF"></div><span>🚇 Subway</span></div><div class="legend-item"><div class="legend-dot" style="background:#9A38A1"></div><span>🚗 Rideshare</span></div></div>
+    
+            <div class="folium-map" id="map_9b46736050a783d14a2f6380a65f11c8" ></div>
+        
 </body>
+<script>
+    
+    
+            var map_9b46736050a783d14a2f6380a65f11c8 = L.map(
+                "map_9b46736050a783d14a2f6380a65f11c8",
+                {
+                    center: [40.7128, -74.006],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_9b46736050a783d14a2f6380a65f11c8);
+
+            
+
+        
+    
+            var tile_layer_cb9e0bbc6d9754eba78c818baa5ec9b3 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_cb9e0bbc6d9754eba78c818baa5ec9b3.addTo(map_9b46736050a783d14a2f6380a65f11c8);
+        
+    
+            var marker_8d8ccad5e7d67c5f54de6d08bca19627 = L.marker(
+                [40.7533582, -73.9768041],
+                {
+}
+            ).addTo(map_9b46736050a783d14a2f6380a65f11c8);
+        
+    
+            var div_icon_be8744b8bcf31cf72ea4df17aa71c955 = L.divIcon({
+  "html": "\u003cdiv class=\"mta-marker\" style=\"background:#D82233\"\u003e2\u003c/div\u003e",
+  "iconSize": [32, 32],
+  "iconAnchor": [16, 16],
+  "className": "empty",
+});
+        
+    
+        var popup_bcc0197fb163494a5902aa092245af26 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_6c86d866fbded37b7388a36d88956fba = $(`<div id="html_6c86d866fbded37b7388a36d88956fba" style="width: 100.0%; height: 100.0%;"><div class="stop-popup"><div><span class="popup-order">2</span><span class="popup-name">Grand Central Terminal</span></div><div class="popup-time">🕐 09:45 – 10:30 (45 min)</div><div class="popup-address">📍 Grand Central, 89 E 42nd St, New York, NY 10017, USA</div><div class="popup-desc">Start your morning under one of the most jaw-dropping ceilings in New York — the turquoise constellation mural in the Ma...</div><div class="popup-transit">→ subway · 13 min to next stop</div></div></div>`)[0];
+                popup_bcc0197fb163494a5902aa092245af26.setContent(html_6c86d866fbded37b7388a36d88956fba);
+            
+        
+
+        marker_8d8ccad5e7d67c5f54de6d08bca19627.bindPopup(popup_bcc0197fb163494a5902aa092245af26)
+        ;
+
+        
+    
+    
+                marker_8d8ccad5e7d67c5f54de6d08bca19627.setIcon(div_icon_be8744b8bcf31cf72ea4df17aa71c955);
+            
+    
+            var marker_9b0c8ae1af708d7e4e16ba6589f043d4 = L.marker(
+                [40.7587402, -73.9786736],
+                {
+}
+            ).addTo(map_9b46736050a783d14a2f6380a65f11c8);
+        
+    
+            var div_icon_a384dd75f7100efd6a640757fdd9a4ec = L.divIcon({
+  "html": "\u003cdiv class=\"mta-marker\" style=\"background:#D82233\"\u003e3\u003c/div\u003e",
+  "iconSize": [32, 32],
+  "iconAnchor": [16, 16],
+  "className": "empty",
+});
+        
+    
+        var popup_4164911e3c22d540e4ff7cd9d517aa9f = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_1e2be69d925bcc9c204d23036b6a8151 = $(`<div id="html_1e2be69d925bcc9c204d23036b6a8151" style="width: 100.0%; height: 100.0%;"><div class="stop-popup"><div><span class="popup-order">3</span><span class="popup-name">Rockefeller Center</span></div><div class="popup-time">🕐 10:43 – 12:13 (90 min)</div><div class="popup-address">📍 45 Rockefeller Plaza, New York, NY 10111, USA</div><div class="popup-desc">The 30-Rock complex is way more than just the ice rink you've seen on Christmas cards — the Art Deco architecture alone ...</div><div class="popup-transit">→ subway · 7 min to next stop</div></div></div>`)[0];
+                popup_4164911e3c22d540e4ff7cd9d517aa9f.setContent(html_1e2be69d925bcc9c204d23036b6a8151);
+            
+        
+
+        marker_9b0c8ae1af708d7e4e16ba6589f043d4.bindPopup(popup_4164911e3c22d540e4ff7cd9d517aa9f)
+        ;
+
+        
+    
+    
+                marker_9b0c8ae1af708d7e4e16ba6589f043d4.setIcon(div_icon_a384dd75f7100efd6a640757fdd9a4ec);
+            
+    
+            var marker_627f6b5d5bc9484b8b4edf7115703616 = L.marker(
+                [40.7535367, -73.9829529],
+                {
+}
+            ).addTo(map_9b46736050a783d14a2f6380a65f11c8);
+        
+    
+            var div_icon_c7c85f52580ba8cd3052b0bb6a9c5fdf = L.divIcon({
+  "html": "\u003cdiv class=\"mta-marker\" style=\"background:#D82233\"\u003e5\u003c/div\u003e",
+  "iconSize": [32, 32],
+  "iconAnchor": [16, 16],
+  "className": "empty",
+});
+        
+    
+        var popup_a9c2f2ec2df2069ae5f0c8fd38a7ef6e = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_652a734e375a006b2794f527640c35b0 = $(`<div id="html_652a734e375a006b2794f527640c35b0" style="width: 100.0%; height: 100.0%;"><div class="stop-popup"><div><span class="popup-order">5</span><span class="popup-name">Bryant Park</span></div><div class="popup-time">🕐 13:05 – 14:05 (60 min)</div><div class="popup-address">📍 Bryant Park, New York, NY 10018, USA</div><div class="popup-desc">Tucked behind the New York Public Library like a secret garden in the middle of Midtown's concrete jungle, Bryant Park i...</div><div class="popup-transit">→ subway · 9 min to next stop</div></div></div>`)[0];
+                popup_a9c2f2ec2df2069ae5f0c8fd38a7ef6e.setContent(html_652a734e375a006b2794f527640c35b0);
+            
+        
+
+        marker_627f6b5d5bc9484b8b4edf7115703616.bindPopup(popup_a9c2f2ec2df2069ae5f0c8fd38a7ef6e)
+        ;
+
+        
+    
+    
+                marker_627f6b5d5bc9484b8b4edf7115703616.setIcon(div_icon_c7c85f52580ba8cd3052b0bb6a9c5fdf);
+            
+    
+            var marker_b1a46d6352d46cc7408e60c21023bd54 = L.marker(
+                [40.7477385, -73.98689379999999],
+                {
+}
+            ).addTo(map_9b46736050a783d14a2f6380a65f11c8);
+        
+    
+            var div_icon_bf7d2561d2d121380cb9c205d1a3a7f8 = L.divIcon({
+  "html": "\u003cdiv class=\"mta-marker\" style=\"background:#D82233\"\u003e6\u003c/div\u003e",
+  "iconSize": [32, 32],
+  "iconAnchor": [16, 16],
+  "className": "empty",
+});
+        
+    
+        var popup_309015d7b45bd9145c84c0e0fd26972f = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_4554f4f3aaaa1ba4f6ca364fdc2a23b9 = $(`<div id="html_4554f4f3aaaa1ba4f6ca364fdc2a23b9" style="width: 100.0%; height: 100.0%;"><div class="stop-popup"><div><span class="popup-order">6</span><span class="popup-name">Koreatown</span></div><div class="popup-time">🕐 14:14 – 16:14 (120 min)</div><div class="popup-address">📍 Koreatown, New York, NY 10001, USA</div><div class="popup-desc">Manhattan's Koreatown is crammed into a single block of 32nd Street between 5th and 6th Avenue, but don't let the compac...</div><div class="popup-transit">→ subway · 9 min to next stop</div></div></div>`)[0];
+                popup_309015d7b45bd9145c84c0e0fd26972f.setContent(html_4554f4f3aaaa1ba4f6ca364fdc2a23b9);
+            
+        
+
+        marker_b1a46d6352d46cc7408e60c21023bd54.bindPopup(popup_309015d7b45bd9145c84c0e0fd26972f)
+        ;
+
+        
+    
+    
+                marker_b1a46d6352d46cc7408e60c21023bd54.setIcon(div_icon_bf7d2561d2d121380cb9c205d1a3a7f8);
+            
+    
+            var marker_0b1fd1171036838acfa41283ee808948 = L.marker(
+                [40.7579747, -73.9855426],
+                {
+}
+            ).addTo(map_9b46736050a783d14a2f6380a65f11c8);
+        
+    
+            var div_icon_f365478737c09f15fb706c4e5408fe55 = L.divIcon({
+  "html": "\u003cdiv class=\"mta-marker\" style=\"background:#D82233\"\u003e7\u003c/div\u003e",
+  "iconSize": [32, 32],
+  "iconAnchor": [16, 16],
+  "className": "empty",
+});
+        
+    
+        var popup_c84ffbdf28bbe57be1d33368ea522e3e = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_66fa48f59f220434fe40809c344202dd = $(`<div id="html_66fa48f59f220434fe40809c344202dd" style="width: 100.0%; height: 100.0%;"><div class="stop-popup"><div><span class="popup-order">7</span><span class="popup-name">Times Square</span></div><div class="popup-time">🕐 16:23 – 17:08 (45 min)</div><div class="popup-address">📍 Manhattan, NY 10036, USA</div><div class="popup-desc">Yes, Times Square is chaotic, loud, and aggressively commercial — but when you're in the right headspace, it's also genu...</div></div></div>`)[0];
+                popup_c84ffbdf28bbe57be1d33368ea522e3e.setContent(html_66fa48f59f220434fe40809c344202dd);
+            
+        
+
+        marker_0b1fd1171036838acfa41283ee808948.bindPopup(popup_c84ffbdf28bbe57be1d33368ea522e3e)
+        ;
+
+        
+    
+    
+                marker_0b1fd1171036838acfa41283ee808948.setIcon(div_icon_f365478737c09f15fb706c4e5408fe55);
+            
+    
+            var poly_line_e482f74027b6881db5e4bf4926f0410c = L.polyline(
+                [[40.7533582, -73.9768041], [40.7587402, -73.9786736]],
+                {"bubblingMouseEvents": true, "color": "#0062CF", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#0062CF", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_9b46736050a783d14a2f6380a65f11c8);
+        
+    
+            var poly_line_fb80d5632006c6087d6dc12c121c16d7 = L.polyline(
+                [[40.7535367, -73.9829529], [40.7477385, -73.98689379999999]],
+                {"bubblingMouseEvents": true, "color": "#0062CF", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#0062CF", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_9b46736050a783d14a2f6380a65f11c8);
+        
+    
+            var poly_line_0401bb2d48c7a67a4910e475cfd5d997 = L.polyline(
+                [[40.7477385, -73.98689379999999], [40.7579747, -73.9855426]],
+                {"bubblingMouseEvents": true, "color": "#0062CF", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#0062CF", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_9b46736050a783d14a2f6380a65f11c8);
+        
+    
+            map_9b46736050a783d14a2f6380a65f11c8.fitBounds(
+                [[40.7533582, -73.9768041], [40.7587402, -73.9786736], [40.7535367, -73.9829529], [40.7477385, -73.98689379999999], [40.7579747, -73.9855426]],
+                {"padding": [40, 40]}
+            );
+        
+</script>
 </html>

@@ -5,7 +5,7 @@ Uses pydantic for type safety and pydantic-settings for .env config.
 
 from __future__ import annotations
 
-from datetime import time, date
+from datetime import date as date_cls, time
 from enum import Enum
 from pathlib import Path
 from typing import Literal, Optional
@@ -137,6 +137,10 @@ class Location(BaseModel):
     wheelchair_accessible: Optional[bool] = None
     rainy_day_friendly: bool = False
     enrichment_source: str = "default"
+    # Energy curve scheduling: high=morning, medium=midday, low=afternoon/evening
+    energy_level: Literal["high", "medium", "low"] = "medium"
+    # Practical note for groups (e.g. "advance tickets required for 10+")
+    group_note: str = ""
 
 
 # ─── Transit Models ─────────────────────────────────────────────────────────
@@ -186,7 +190,7 @@ class WeatherInfo(BaseModel):
 
 class DayPlan(BaseModel):
     day_number: int = 1
-    date: Optional[date] = None
+    date: Optional[date_cls] = None
     title: str = ""
     summary: str = ""
     stops: list[ScheduleStop] = Field(default_factory=list)
@@ -215,6 +219,7 @@ class MealPreferences(BaseModel):
     lunch: bool = True
     dinner: bool = False
     cuisine_preferences: list[str] = Field(default_factory=list)
+    dietary_restrictions: list[str] = Field(default_factory=list)
     budget: Optional[str] = None
 
 class UserPreferences(BaseModel):
@@ -226,12 +231,19 @@ class UserPreferences(BaseModel):
     interests: list[str] = Field(default_factory=list)
     transit_thresholds: TransitThresholds = Field(default_factory=TransitThresholds)
     meal_preferences: MealPreferences = Field(default_factory=MealPreferences)
-    trip_date: Optional[date] = None
+    trip_date: Optional[date_cls] = None
     multi_day: bool = False
     num_days: int = 1
     group_size: int = 1
     group_notes: str = ""
     accessibility_needs: bool = False
+    # Budget cap: per-person admission+transit budget. Expensive locations are
+    # triaged with a "over budget" reason until the total fits.
+    budget_per_person_usd: Optional[float] = None
+    # Must-see: these location names are never triaged regardless of time/budget.
+    must_see_locations: list[str] = Field(default_factory=list)
+    # Club name surfaces in the narrative prompt and PDF header.
+    club_name: str = ""
 
 
 # ─── API Request/Response Models ─────────────────────────────────────────────

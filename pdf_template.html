@@ -2,31 +2,27 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>{{ plan.days[0].title }} - NYC Day Trip</title>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>{{ day.title }} - NYC Day Trip</title>
     <style>
-        /* ─── Base Print Layout ─── */
         @page {
             size: A4;
-            margin: 0; /* Bleed to edge */
+            margin: 0;
         }
 
         :root {
-            --mta-blue: #0039A6;
-            --mta-orange: #FF6319;
-            --mta-green: #00933C;
-            --mta-red: #EE352E;
-            --mta-yellow: #FCCC0A;
-            --mta-purple: #B933AD;
-            --mta-gray: #A7A9AC;
-            --bg-dark: #111111;
-            --bg-card: #1C1C1E;
-            --text-primary: #FFFFFF;
-            --text-secondary: #EBEBF5;
-            --text-muted: #8E8E93;
-            --font-display: 'Anton', sans-serif;
-            --font-mono: 'Space Mono', monospace;
-            --font-body: 'Inter', sans-serif;
+            --mta-blue: #0039a6;
+            --mta-green: #00933c;
+            --mta-red: #ee352e;
+            --mta-yellow: #fccc0a;
+            --bg-dark: #0f1115;
+            --bg-card: #171a21;
+            --border: rgba(255, 255, 255, 0.12);
+            --text-primary: #ffffff;
+            --text-secondary: #d7dae0;
+            --text-muted: #97a0ac;
+            --font-display: "Arial Narrow", Impact, sans-serif;
+            --font-body: "Segoe UI", "Helvetica Neue", sans-serif;
+            --font-mono: Consolas, "Courier New", monospace;
         }
 
         * {
@@ -38,98 +34,108 @@
         }
 
         body {
-            background-color: var(--bg-dark);
+            background: var(--bg-dark);
             color: var(--text-primary);
             font-family: var(--font-body);
-            line-height: 1.5;
-            padding: 40px;
+            line-height: 1.45;
+            padding: 24px;
         }
 
-        /* ─── Cover & Header ─── */
         .cover {
-            padding-bottom: 20px;
-            border-bottom: 4px solid var(--text-primary);
-            margin-bottom: 40px;
+            padding-bottom: 16px;
+            border-bottom: 3px solid rgba(255, 255, 255, 0.8);
+            margin-bottom: 24px;
         }
 
         .cover__brand {
-            font-family: var(--font-display);
-            font-size: 20px;
-            color: var(--mta-red);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 20px;
             display: inline-block;
-            background: rgba(238, 53, 46, 0.1);
-            padding: 4px 12px;
+            padding: 4px 10px;
             border: 1px solid var(--mta-red);
+            background: rgba(238, 53, 46, 0.12);
+            color: var(--mta-red);
+            font-family: var(--font-display);
+            font-size: 16px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
         }
 
         .cover__title {
             font-family: var(--font-display);
-            font-size: 64px;
-            line-height: 1;
+            font-size: 44px;
+            line-height: 0.96;
+            letter-spacing: -0.5px;
             text-transform: uppercase;
-            letter-spacing: -1px;
-            margin-bottom: 16px;
+            margin-bottom: 12px;
         }
 
         .cover__meta {
             display: flex;
-            gap: 20px;
+            flex-wrap: wrap;
+            gap: 10px 16px;
             font-family: var(--font-mono);
-            font-size: 14px;
+            font-size: 12px;
             color: var(--text-secondary);
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
-            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+        }
+
+        .cover__meta div {
+            white-space: nowrap;
         }
 
         .weather-badge {
-            background: var(--bg-card);
-            padding: 8px 16px;
-            border-radius: 4px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: inline-block;
+            margin-top: 12px;
+            padding: 7px 12px;
+            border: 1px solid rgba(252, 204, 10, 0.35);
+            border-radius: 6px;
+            background: rgba(252, 204, 10, 0.1);
             color: var(--mta-yellow);
+            font-size: 12px;
             font-weight: 700;
         }
 
         .cover__summary {
-            font-size: 16px;
+            margin-top: 14px;
             color: var(--text-secondary);
-            margin-top: 24px;
-            max-width: 800px;
-            line-height: 1.6;
+            font-size: 14px;
+            line-height: 1.5;
+            max-width: 100%;
         }
 
-        /* ─── Timeline ─── */
         .timeline {
             position: relative;
-            margin-left: 20px;
-            padding-left: 40px;
-            border-left: 4px solid var(--mta-gray);
+            margin-left: 14px;
+            padding-left: 24px;
+            border-left: 3px solid rgba(255, 255, 255, 0.3);
         }
 
         .stop {
             position: relative;
-            margin-bottom: 40px;
+            margin-bottom: 16px;
             page-break-inside: avoid;
+        }
+
+        .stop:last-child {
+            margin-bottom: 0;
         }
 
         .stop__dot {
             position: absolute;
-            left: -58px;
-            top: 0;
-            width: 32px;
-            height: 32px;
+            left: -38px;
+            top: 2px;
+            width: 24px;
+            height: 24px;
             border-radius: 50%;
-            background-color: var(--bg-dark);
-            border: 6px solid var(--mta-red);
+            background: var(--bg-dark);
+            border: 4px solid var(--mta-red);
+            color: var(--text-primary);
             display: flex;
             align-items: center;
             justify-content: center;
             font-family: var(--font-display);
-            font-size: 14px;
-            color: var(--text-primary);
+            font-size: 11px;
         }
 
         .stop__meal-dot {
@@ -138,189 +144,153 @@
 
         .stop__card {
             background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border);
             border-radius: 8px;
-            padding: 24px;
+            padding: 16px 18px;
+        }
+
+        .stop--meal .stop__card {
+            padding: 12px 14px;
         }
 
         .stop__header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            margin-bottom: 12px;
+            gap: 12px;
+            margin-bottom: 8px;
         }
 
         .stop__title {
             font-family: var(--font-display);
-            font-size: 28px;
+            font-size: 22px;
+            line-height: 1;
+            letter-spacing: 0.3px;
             text-transform: uppercase;
+        }
+
+        .stop--meal .stop__title {
+            font-size: 18px;
+        }
+
+        .stop__pill {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 700;
             letter-spacing: 0.5px;
-            color: var(--text-primary);
-            line-height: 1.1;
+            text-transform: uppercase;
+            background: rgba(252, 204, 10, 0.16);
+            color: var(--mta-yellow);
         }
 
         .stop__time {
             font-family: var(--font-mono);
-            font-size: 14px;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 4px 12px;
+            font-size: 12px;
+            white-space: nowrap;
+            padding: 4px 8px;
             border-radius: 4px;
+            background: rgba(255, 255, 255, 0.08);
             color: var(--mta-yellow);
         }
 
         .stop__address {
-            font-size: 14px;
             color: var(--text-muted);
-            margin-bottom: 16px;
+            font-size: 12px;
             font-family: var(--font-mono);
+            margin-bottom: 8px;
         }
 
         .stop__description {
-            font-size: 15px;
-            line-height: 1.6;
             color: var(--text-secondary);
-            margin-bottom: 12px;
+            font-size: 13px;
+            line-height: 1.45;
         }
 
-        .stop__tip {
-            background: rgba(252, 204, 10, 0.1);
-            border-left: 4px solid var(--mta-yellow);
-            padding: 12px 16px;
-            font-size: 14px;
-            color: var(--mta-yellow);
-            font-style: italic;
-        }
-
-        /* ─── Transit Connector ─── */
         .transit {
-            position: relative;
-            margin: 20px 0 20px -20px;
-            padding: 12px 24px;
-            background: rgba(0, 57, 166, 0.1);
-            border: 1px solid rgba(0, 57, 166, 0.3);
-            border-radius: 4px;
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
+            margin: -6px 0 12px 8px;
+            padding: 8px 12px;
+            border-left: 3px solid var(--mta-blue);
+            border-radius: 0 6px 6px 0;
+            background: linear-gradient(
+                90deg,
+                rgba(0, 57, 166, 0.2) 0%,
+                rgba(0, 147, 60, 0.08) 100%
+            );
+            color: var(--text-secondary);
             font-family: var(--font-mono);
-            font-size: 12px;
-            color: var(--mta-blue);
+            font-size: 11px;
             page-break-inside: avoid;
         }
 
-        .transit__icon {
-            font-size: 18px;
-        }
-
-        /* ─── Footer ─── */
         .footer {
-            margin-top: 60px;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
-            font-family: var(--font-mono);
-            font-size: 12px;
-            color: var(--text-muted);
+            margin-top: 24px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
             text-align: center;
-        }
-        
-        .mta-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background-color: var(--text-primary);
-            color: var(--bg-dark);
-            font-weight: bold;
-            font-family: var(--font-display);
-            font-size: 12px;
-            margin-right: 8px;
-            vertical-align: text-bottom;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 11px;
         }
     </style>
 </head>
 <body>
-
     <div class="cover">
         <div class="cover__brand">NYC Day Trip Planner</div>
-        <h1 class="cover__title">{{ plan.days[0].title }}</h1>
-        
+        <h1 class="cover__title">{{ day.title }}</h1>
+
         <div class="cover__meta">
-            {% if plan.trip_date %}
-            <div><strong>DATE:</strong> {{ plan.trip_date }}</div>
-            {% endif %}
-            <div><strong>STOPS:</strong> {{ plan.days[0].stops | length }}</div>
-            <div><strong>TRANSIT:</strong> {{ plan.days[0].total_transit_minutes }} MIN</div>
-            <div><strong>DURATION:</strong> {{ plan.days[0].start_time }} – {{ plan.days[0].end_time }}</div>
+            <div><strong>DATE:</strong> {{ format_trip_date(day) }}</div>
+            <div><strong>STOPS:</strong> {{ non_meal_stop_count(day) }}</div>
+            <div><strong>TRANSIT:</strong> {{ day.total_transit_minutes }} MIN</div>
+            <div><strong>DAY WINDOW:</strong> {{ day.start_time }} - {{ day.end_time }}</div>
         </div>
-        
-        {% if plan.days[0].weather %}
-        <div style="margin-top: 16px;">
-            <span class="weather-badge">
-                {{ plan.days[0].weather.temperature_f | round }}°F · {{ plan.days[0].weather.description }}
-            </span>
-        </div>
+
+        {% if day.weather %}
+        <div class="weather-badge">{{ weather_badge_text(day) }}</div>
         {% endif %}
 
-        <div class="cover__summary">
-            {{ plan.days[0].summary }}
-        </div>
+        {% if day.summary %}
+        <div class="cover__summary">{{ day.summary }}</div>
+        {% endif %}
     </div>
 
     <div class="timeline">
-        {% for stop in plan.days[0].stops %}
-        <div class="stop">
+        {% for stop in day.stops %}
+        <div class="stop {% if stop.is_meal_stop %}stop--meal{% endif %}">
             <div class="stop__dot {% if stop.is_meal_stop %}stop__meal-dot{% endif %}">{{ stop.order }}</div>
-            
+
             <div class="stop__card">
                 <div class="stop__header">
-                    <div class="stop__title">
-                        {{ stop.location.name }}
+                    <div>
+                        <div class="stop__title">{{ stop.location.name }}</div>
+                        {% if stop.is_meal_stop %}
+                        <div class="stop__pill">{{ stop.meal_type or "meal stop" }}</div>
+                        {% endif %}
                     </div>
-                    <div class="stop__time">{{ stop.arrival_time }} – {{ stop.departure_time }}</div>
+                    <div class="stop__time">{{ stop.arrival_time }} - {{ stop.departure_time }}</div>
                 </div>
-                
-                <div class="stop__address">
-                    {{ stop.location.address }}
-                </div>
-                
-                {% set parts = stop.description.split('\n💡') if stop.description else [] %}
-                {% if parts and parts[0] %}
-                <div class="stop__description">
-                    {{ parts[0] }}
-                </div>
+
+                {% if stop.location.address %}
+                <div class="stop__address">{{ stop.location.address }}</div>
                 {% endif %}
-                
-                {% if parts | length > 1 and parts[1] | trim %}
-                <div class="stop__tip">
-                    <strong>TIP:</strong> {{ parts[1] }}
-                </div>
+
+                {% if stop.description %}
+                <div class="stop__description">{{ stop.description }}</div>
                 {% endif %}
             </div>
         </div>
 
         {% if stop.transit_to_next and not loop.last %}
-        <div class="transit">
-            <span class="transit__icon">
-                {% if stop.transit_to_next.mode == 'subway' %}🚇
-                {% elif stop.transit_to_next.mode == 'walk' %}🚶
-                {% elif stop.transit_to_next.mode == 'rideshare' %}🚕
-                {% else %}🚌{% endif %}
-            </span>
-            <span>
-                {{ stop.transit_to_next.mode | upper }} TO NEXT · ~{{ stop.transit_to_next.duration_minutes }} MIN
-                {% if stop.transit_to_next.is_estimated %} (ESTIMATED){% endif %}
-            </span>
-        </div>
+        <div class="transit">{{ format_transit_connector(stop.transit_to_next) }}</div>
         {% endif %}
-        
         {% endfor %}
     </div>
 
     <div class="footer">
-        GENERATED BY TECH@NYU · AI-POWERED OPTIMIZER
+        GENERATED BY TECH@NYU · AI-POWERED ITINERARY PLANNER
     </div>
-
 </body>
 </html>

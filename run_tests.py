@@ -13,20 +13,23 @@ Flags:
 from __future__ import annotations
 
 import asyncio
-import os
 import sys
 import time
 from pathlib import Path
 
-from jinja2 import Environment, FileSystemLoader
+from rich.console import Console
+from rich.panel import Panel
+from rich.progress import BarColumn, MofNCompleteColumn, Progress, TextColumn, TimeElapsedColumn
+from rich.table import Table
+
 from models import (
     MealPreferences,
     PlanRequest,
     TransitThresholds,
     UserPreferences,
 )
-from engine import run_pipeline
-from output_generators import save_outputs
+from output_generators import render_pdf, save_outputs
+from pipeline import run_pipeline
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 SAMPLES_DIR = PROJECT_ROOT / "email_ready_samples"
@@ -52,16 +55,24 @@ DEFAULT_PREFS = UserPreferences(
     ),
 )
 
+console = Console()
 
-async def run_single(name: str, path: Path, render_pdf: bool) -> None:
+
+async def run_single(
+    name: str,
+    path: Path,
+    with_pdf: bool,
+    progress: Progress,
+    task_id: int,
+) -> dict:
+    """Run one test case and return a summary dict for the final table."""
     if not path.exists():
-        print(f"  [SKIP] {path} not found")
-        return
+        progress.update(task_id, description=f"[yellow]{name}: missing file[/]")
+        progress.advance(task_id)
+        return {"name": name, "status": "SKIP", "stops": "-", "triaged": "-", "secs": "-"}
 
     locations = [ln.strip() for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()]
-    print(f"\n{'='*60}")
-    print(f"  {name.upper()}: {len(locations)} locations — {', '.join(locations)}")
-    print(f"{'='*60}")
+    progress.update(task_id, description=f"[cyan]{name}: {len(locations)} locs — planning...[/]")
 
     t0 = time.time()
     req = PlanRequest(locations=locations, preferences=DEFAULT_PREFS)
@@ -71,59 +82,82 @@ async def run_single(name: str, path: Path, render_pdf: bool) -> None:
     out_dir = OUT_DIR / name
     save_outputs(plan, out_dir)
 
-    total_stops = sum(
-        len([s for s in d.stops if not s.is_meal_stop]) for d in plan.days
-    )
+    total_stops = sum(len([s for s in d.stops if not s.is_meal_stop]) for d in plan.days)
     total_triaged = sum(len(d.triaged_locations) for d in plan.days)
-    print(f"  [OK] plan.md, plan.json, map.html -> {out_dir}")
-    print(f"    {total_stops} stops scheduled, {total_triaged} triaged  ({elapsed:.1f}s)")
 
-    if render_pdf:
-        await _render_pdf(plan, out_dir)
+    pdf_status = "-"
+    if with_pdf:
+        progress.update(task_id, description=f"[cyan]{name}: rendering PDF...[/]")
+        try:
+            await render_pdf(plan, out_dir / "plan.pdf")
+            pdf_status = "✓"
+        except ImportError:
+            pdf_status = "skipped (install playwright)"
+        except Exception as e:
+            pdf_status = f"failed: {e}"
+
+    progress.update(task_id, description=f"[green]{name}: done[/]")
+    progress.advance(task_id)
+
+    return {
+        "name": name,
+        "status": "OK",
+        "stops": str(total_stops),
+        "triaged": str(total_triaged),
+        "secs": f"{elapsed:.1f}",
+        "pdf": pdf_status,
+    }
 
 
-async def _render_pdf(plan, out_dir: Path) -> None:
-    try:
-        from playwright.async_api import async_playwright
-
-        template_dir = str(PROJECT_ROOT)
-        env = Environment(loader=FileSystemLoader(template_dir))
-        template = env.get_template("pdf_template.html")
-        html_content = template.render(plan=plan)
-
-        pdf_path = out_dir / "plan.pdf"
-        async with async_playwright() as p:
-            browser = await p.chromium.launch(headless=True)
-            page = await browser.new_page()
-            await page.set_content(html_content, wait_until="networkidle")
-            await page.pdf(
-                path=str(pdf_path),
-                format="A4",
-                print_background=True,
-                margin={"top": "0", "right": "0", "bottom": "0", "left": "0"},
-            )
-            await browser.close()
-        print(f"  [OK] plan.pdf -> {pdf_path}")
-    except ImportError:
-        print("  [SKIP] PDF: install playwright and run `playwright install chromium`")
-    except Exception as e:
-        print(f"  [WARN] PDF generation failed: {e}")
+def _results_table(results: list[dict], with_pdf: bool) -> Table:
+    table = Table(title="Run Summary", show_header=True, header_style="bold cyan")
+    table.add_column("Test", style="magenta", no_wrap=True)
+    table.add_column("Status", justify="center")
+    table.add_column("Stops", justify="right")
+    table.add_column("Triaged", justify="right")
+    table.add_column("Seconds", justify="right")
+    if with_pdf:
+        table.add_column("PDF", justify="center")
+    for r in results:
+        row = [r["name"], r["status"], r["stops"], r["triaged"], r["secs"]]
+        if with_pdf:
+            row.append(r.get("pdf", "-"))
+        table.add_row(*row)
+    return table
 
 
 async def main() -> None:
-    render_pdf = "--pdf" in sys.argv
+    with_pdf = "--pdf" in sys.argv
 
-    print("NYC Day Trip Planner — Batch Test Runner")
-    print(f"Output directory: {OUT_DIR}")
-    if render_pdf:
-        print("PDF rendering: enabled")
+    console.print(Panel.fit(
+        "[bold]NYC Day Trip Planner[/] — Batch Test Runner\n"
+        f"Output dir: [cyan]{OUT_DIR}[/]\n"
+        f"PDF rendering: [{'green]ON[/' if with_pdf else 'yellow]OFF[/'}]",
+        border_style="blue",
+    ))
 
-    for name, path in SAMPLE_FILES:
-        await run_single(name, path, render_pdf)
+    with Progress(
+        TextColumn("[progress.description]{task.description}"),
+        BarColumn(),
+        MofNCompleteColumn(),
+        TimeElapsedColumn(),
+        console=console,
+        transient=False,
+    ) as progress:
+        task_ids = {
+            name: progress.add_task(f"[dim]{name}: queued[/]", total=1)
+            for name, _ in SAMPLE_FILES
+        }
+        results = await asyncio.gather(
+            *(
+                run_single(name, path, with_pdf, progress, task_ids[name])
+                for name, path in SAMPLE_FILES
+            )
+        )
 
-    print(f"\n{'='*60}")
-    print("All tests complete. Results in out/test1 through out/test4.")
-    print("=" * 60)
+    console.print()
+    console.print(_results_table(results, with_pdf))
+    console.print("\n[dim]Results in[/]", OUT_DIR)
 
 
 if __name__ == "__main__":
