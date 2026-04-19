@@ -1,0 +1,325 @@
+{
+  "days": [
+    {
+      "day_number": 1,
+      "date": null,
+      "title": "A Day in Manhattan",
+      "summary": "Kick off your Manhattan adventure at the southern tip of the island, where history, finance, and the waterfront collide in the most dramatic few blocks in America. From the ghost of New Amsterdam at Battery Park to the bull-and-bear theatrics of Wall Street and the salt-aired charm of South Street Seaport, this morning packs centuries of New York swagger into just a few hours. Lace up your walking shoes and get ready to feel like you own this city.",
+      "stops": [
+        {
+          "order": 1,
+          "location": {
+            "name": "Financier Patisserie",
+            "address": "62 Stone Street, New York, NY 10004",
+            "coordinates": null,
+            "borough": null,
+            "category": null,
+            "operating_hours": null,
+            "rating": null,
+            "description": "A charming French patisserie nestled on the historic cobblestone Stone Street, offering freshly baked pastries, quiches, and excellent coffee in a cozy setting perfect for starting your downtown day.\n💡 Tip: Order the almond croissant and a café au lait — the almond croissants sell out by mid-morning, so arrive before 9am to snag one.",
+            "place_id": null,
+            "is_outdoor": false,
+            "typical_visit_duration_minutes": 45,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 0.0,
+            "photo_highlight": "",
+            "wheelchair_accessible": null,
+            "rainy_day_friendly": false,
+            "enrichment_source": "default"
+          },
+          "arrival_time": "09:00",
+          "departure_time": "09:45",
+          "duration_minutes": 45,
+          "transit_to_next": null,
+          "description": "A charming French patisserie nestled on the historic cobblestone Stone Street, offering freshly baked pastries, quiches, and excellent coffee in a cozy setting perfect for starting your downtown day.\n💡 Tip: Order the almond croissant and a café au lait — the almond croissants sell out by mid-morning, so arrive before 9am to snag one.",
+          "is_meal_stop": true,
+          "meal_type": "breakfast",
+          "skipped": false,
+          "estimated_cost_usd": 30.0
+        },
+        {
+          "order": 2,
+          "location": {
+            "name": "Battery Park",
+            "address": "The Battery, New York, NY 10004, USA",
+            "coordinates": {
+              "lat": 40.70293119999999,
+              "lng": -74.0153603
+            },
+            "borough": "Manhattan",
+            "category": "park",
+            "operating_hours": {
+              "monday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "tuesday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "wednesday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "thursday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "friday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "saturday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "sunday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              }
+            },
+            "rating": 4.5,
+            "description": "Visitors stroll along the waterfront esplanade, visit Castle Clinton, and board ferries to the Statue of Liberty and Ellis Island while taking in panoramic views of New York Harbor.",
+            "place_id": "ChIJraKL-BJawokREpxDmF5GcL4",
+            "is_outdoor": true,
+            "typical_visit_duration_minutes": 60,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 0.0,
+            "photo_highlight": "The waterfront promenade facing the Statue of Liberty with Lower Manhattan skyline behind you",
+            "wheelchair_accessible": true,
+            "rainy_day_friendly": false,
+            "enrichment_source": "llm_enrichment"
+          },
+          "arrival_time": "09:45",
+          "departure_time": "10:45",
+          "duration_minutes": 60,
+          "transit_to_next": {
+            "origin": "Battery Park",
+            "destination": "Wall Street",
+            "mode": "subway",
+            "duration_minutes": 11,
+            "distance_km": 1.232,
+            "instructions": "",
+            "is_estimated": false
+          },
+          "description": "Perched at the very toe of Manhattan, Battery Park is where New York takes a breath — literally. You'll get sweeping views of the Statue of Liberty, Ellis Island, and the harbor that made this city the center of the world, all before most tourists have finished their hotel breakfast. The park is dotted with serious monuments, including the hauntingly beautiful East Coast Memorial with its bronze eagle and granite slabs inscribed with the names of WWII Atlantic casualties.\n💡 Tip: Arrive right at 9am to snag a bench facing the harbor before the ferry crowds descend — the morning light on Lady Liberty is genuinely jaw-dropping and worth the early alarm.",
+          "is_meal_stop": false,
+          "meal_type": null,
+          "skipped": false,
+          "estimated_cost_usd": 0.0
+        },
+        {
+          "order": 3,
+          "location": {
+            "name": "Wall Street",
+            "address": "Wall St, New York, NY, USA",
+            "coordinates": {
+              "lat": 40.7060675,
+              "lng": -74.0089046
+            },
+            "borough": "Manhattan",
+            "category": "landmark",
+            "operating_hours": {
+              "monday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "tuesday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "wednesday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "thursday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "friday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "saturday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "sunday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              }
+            },
+            "rating": 4.2,
+            "description": "Visitors walk the historic financial district street, photographing the New York Stock Exchange facade and the Charging Bull statue nearby.",
+            "place_id": "ChIJq8ztWxZawokRAa61A_Ddsiw",
+            "is_outdoor": true,
+            "typical_visit_duration_minutes": 30,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 0.0,
+            "photo_highlight": "The neoclassical columned facade of the New York Stock Exchange at the corner of Wall and Broad Streets",
+            "wheelchair_accessible": true,
+            "rainy_day_friendly": false,
+            "enrichment_source": "llm_enrichment"
+          },
+          "arrival_time": "10:56",
+          "departure_time": "11:26",
+          "duration_minutes": 30,
+          "transit_to_next": {
+            "origin": "Wall Street",
+            "destination": "South Street Seaport",
+            "mode": "walk",
+            "duration_minutes": 9,
+            "distance_km": 0.663,
+            "instructions": "",
+            "is_estimated": false
+          },
+          "description": "This narrow canyon of stone and ambition is where American capitalism was literally invented under a buttonwood tree, and you can still feel that electric tension in the air. Don't just snap a selfie with the Charging Bull — walk to the Federal Hall steps where Washington was inaugurated, and peer through the columns of the New York Stock Exchange, one of the most recognizable facades on earth. The contrast between the 18th-century Federal architecture and the gleaming modern towers looming behind them is a genuine architectural thrill.\n💡 Tip: The Charging Bull is on Broadway near Bowling Green, not actually on Wall Street itself — save yourself the confused wandering and head there first before doubling back to the NYSE.",
+          "is_meal_stop": false,
+          "meal_type": null,
+          "skipped": false,
+          "estimated_cost_usd": 0.0
+        },
+        {
+          "order": 4,
+          "location": {
+            "name": "Nobu Downtown",
+            "address": "195 Broadway, New York, NY 10007",
+            "coordinates": null,
+            "borough": null,
+            "category": null,
+            "operating_hours": null,
+            "rating": null,
+            "description": "The legendary Nobu brand's downtown outpost offering world-class Japanese-Peruvian fusion cuisine including their famous black cod miso and signature sashimi in a stunning setting inside a historic Broadway building.\n💡 Tip: At lunch, the prix-fixe bento box is the best value on the menu — you get a taste of their signature dishes including black cod for a fraction of the dinner price. Ask for a table near the windows facing Broadway for great people-watching.",
+            "place_id": null,
+            "is_outdoor": false,
+            "typical_visit_duration_minutes": 45,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 0.0,
+            "photo_highlight": "",
+            "wheelchair_accessible": null,
+            "rainy_day_friendly": false,
+            "enrichment_source": "default"
+          },
+          "arrival_time": "11:35",
+          "departure_time": "12:20",
+          "duration_minutes": 45,
+          "transit_to_next": null,
+          "description": "The legendary Nobu brand's downtown outpost offering world-class Japanese-Peruvian fusion cuisine including their famous black cod miso and signature sashimi in a stunning setting inside a historic Broadway building.\n💡 Tip: At lunch, the prix-fixe bento box is the best value on the menu — you get a taste of their signature dishes including black cod for a fraction of the dinner price. Ask for a table near the windows facing Broadway for great people-watching.",
+          "is_meal_stop": true,
+          "meal_type": "lunch",
+          "skipped": false,
+          "estimated_cost_usd": 30.0
+        },
+        {
+          "order": 5,
+          "location": {
+            "name": "South Street Seaport",
+            "address": "South St, New York, NY, USA",
+            "coordinates": {
+              "lat": 40.7063424,
+              "lng": -74.0029873
+            },
+            "borough": "Manhattan",
+            "category": "neighborhood",
+            "operating_hours": {
+              "monday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "tuesday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "wednesday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "thursday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "friday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "saturday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "sunday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              }
+            },
+            "rating": 4.1,
+            "description": "Visitors explore a historic waterfront district with 19th-century tall ships, cobblestone streets, boutique shops, restaurants, and views of the Brooklyn Bridge.",
+            "place_id": "EhtTb3V0aCBTdCwgTmV3IFlvcmssIE5ZLCBVU0EiLiosChQKEgkleibqOlrCiRFTLFC5S1-9YhIUChIJ8_BTUSNawokRZOkHlZpubSI",
+            "is_outdoor": true,
+            "typical_visit_duration_minutes": 120,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 0.0,
+            "photo_highlight": "Pier 17 rooftop deck with the Brooklyn Bridge and East River in the background",
+            "wheelchair_accessible": true,
+            "rainy_day_friendly": false,
+            "enrichment_source": "llm_enrichment"
+          },
+          "arrival_time": "12:20",
+          "departure_time": "14:20",
+          "duration_minutes": 120,
+          "transit_to_next": null,
+          "description": "The South Street Seaport is Lower Manhattan's coolest identity crisis — part 19th-century maritime museum, part buzzy food-and-drink destination, all wrapped up along the East River with views of the Brooklyn Bridge that will make your phone storage weep. Pier 17's rooftop is one of the best open-air spots in the city, and the cobblestone blocks of Fulton Street feel genuinely old New York in a way that most of the city has long since paved over. The tall ships docked along the piers, part of the South Street Seaport Museum fleet, are actual historic vessels you can board.\n💡 Tip: Duck into the Fulton Market Building for lunch — the food hall inside has serious quality options that beat the tourist-trap restaurants nearby by a mile, and the lines move fast even on busy days.",
+          "is_meal_stop": false,
+          "meal_type": null,
+          "skipped": false,
+          "estimated_cost_usd": 0.0
+        }
+      ],
+      "total_transit_minutes": 20,
+      "total_visit_minutes": 300,
+      "start_time": "09:00",
+      "end_time": "21:00",
+      "weather": {
+        "condition": "cloudy",
+        "temperature_f": 57.16,
+        "description": "overcast clouds",
+        "icon": "04n",
+        "humidity": 82,
+        "wind_speed_mph": 12.59
+      },
+      "triaged_locations": [],
+      "total_estimated_cost_usd": 62.9,
+      "total_walking_km": 0.66,
+      "accessibility_notes": "",
+      "group_size": 1
+    }
+  ],
+  "metadata": {
+    "total_locations_input": 3,
+    "total_locations_scheduled": 5,
+    "total_locations_triaged": 0,
+    "llm_model_used": "anthropic/claude-sonnet-4.6",
+    "transit_data_source": "google_maps",
+    "generation_time_seconds": 41.86
+  }
+}

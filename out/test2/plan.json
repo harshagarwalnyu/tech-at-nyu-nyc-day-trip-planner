@@ -1,0 +1,481 @@
+{
+  "days": [
+    {
+      "day_number": 1,
+      "date": null,
+      "title": "A Day in Manhattan",
+      "summary": "This Manhattan itinerary is a masterclass in hitting iconic spots without becoming a zombie tourist — you'll glide through Beaux-Arts grandeur, rooftop views, leafy midtown escapes, sizzling Korean BBQ, and the glorious chaos of Times Square all before rush hour hits. It's the kind of day that reminds you why people move to this city, or at least why they pay $20 to visit it. Lace up your walking shoes and get ready to out-local the locals.",
+      "stops": [
+        {
+          "order": 1,
+          "location": {
+            "name": "Pershing Square Restaurant",
+            "address": "90 E 42nd St, New York, NY 10017",
+            "coordinates": null,
+            "borough": null,
+            "category": null,
+            "operating_hours": null,
+            "rating": null,
+            "description": "A classic New York brasserie located right across from Grand Central Terminal, serving hearty American breakfast staples in a lively, bustling atmosphere perfect for starting a day of sightseeing.\n💡 Tip: Ask for a window seat overlooking 42nd Street for great people-watching, and order the eggs benedict — it's a crowd favorite. Arrive before 9am to avoid the commuter rush.",
+            "place_id": null,
+            "is_outdoor": false,
+            "typical_visit_duration_minutes": 45,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 0.0,
+            "photo_highlight": "",
+            "wheelchair_accessible": null,
+            "rainy_day_friendly": false,
+            "enrichment_source": "default"
+          },
+          "arrival_time": "09:00",
+          "departure_time": "09:45",
+          "duration_minutes": 45,
+          "transit_to_next": null,
+          "description": "A classic New York brasserie located right across from Grand Central Terminal, serving hearty American breakfast staples in a lively, bustling atmosphere perfect for starting a day of sightseeing.\n💡 Tip: Ask for a window seat overlooking 42nd Street for great people-watching, and order the eggs benedict — it's a crowd favorite. Arrive before 9am to avoid the commuter rush.",
+          "is_meal_stop": true,
+          "meal_type": "breakfast",
+          "skipped": false,
+          "estimated_cost_usd": 30.0
+        },
+        {
+          "order": 2,
+          "location": {
+            "name": "Grand Central Terminal",
+            "address": "Grand Central, 89 E 42nd St, New York, NY 10017, USA",
+            "coordinates": {
+              "lat": 40.7533582,
+              "lng": -73.9768041
+            },
+            "borough": "Manhattan",
+            "category": "landmark",
+            "operating_hours": {
+              "monday": {
+                "open_time": "05:30:00",
+                "close_time": "02:00:00",
+                "is_closed": false
+              },
+              "tuesday": {
+                "open_time": "05:30:00",
+                "close_time": "02:00:00",
+                "is_closed": false
+              },
+              "wednesday": {
+                "open_time": "05:30:00",
+                "close_time": "02:00:00",
+                "is_closed": false
+              },
+              "thursday": {
+                "open_time": "05:30:00",
+                "close_time": "02:00:00",
+                "is_closed": false
+              },
+              "friday": {
+                "open_time": "05:30:00",
+                "close_time": "02:00:00",
+                "is_closed": false
+              },
+              "saturday": {
+                "open_time": "05:30:00",
+                "close_time": "02:00:00",
+                "is_closed": false
+              },
+              "sunday": {
+                "open_time": "05:30:00",
+                "close_time": "02:00:00",
+                "is_closed": false
+              }
+            },
+            "rating": 4.7,
+            "description": "Visitors explore the iconic Beaux-Arts concourse, observe the famous opal clock, gaze at the celestial ceiling mural, and pass through one of the world's busiest commuter hubs.",
+            "place_id": "ChIJhRwB-yFawokRi0AhGH87UTc",
+            "is_outdoor": false,
+            "typical_visit_duration_minutes": 45,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 0.0,
+            "photo_highlight": "Main Concourse floor looking up at the turquoise celestial ceiling with zodiac constellations",
+            "wheelchair_accessible": true,
+            "rainy_day_friendly": true,
+            "enrichment_source": "llm_enrichment"
+          },
+          "arrival_time": "09:45",
+          "departure_time": "10:30",
+          "duration_minutes": 45,
+          "transit_to_next": {
+            "origin": "Grand Central Terminal",
+            "destination": "Rockefeller Center",
+            "mode": "subway",
+            "duration_minutes": 11,
+            "distance_km": 1.009,
+            "instructions": "",
+            "is_estimated": false
+          },
+          "description": "Grand Central isn't just a train station — it's a cathedral to the golden age of travel, complete with a ceiling painted in constellations and a whispering gallery that feels like a magic trick. Arrive at 9am before the commuter crush dies down so you can actually hear the iconic echo of footsteps across the Main Concourse marble. Don't just pass through; look up, look around, and soak in one of the most beautiful rooms in America.\n💡 Tip: Stand in the Whispering Gallery just outside the Oyster Bar — face a corner, whisper something, and your friend standing at the diagonal corner will hear you crystal clear. It never gets old.",
+          "is_meal_stop": false,
+          "meal_type": null,
+          "skipped": false,
+          "estimated_cost_usd": 0.0
+        },
+        {
+          "order": 3,
+          "location": {
+            "name": "Rockefeller Center",
+            "address": "45 Rockefeller Plaza, New York, NY 10111, USA",
+            "coordinates": {
+              "lat": 40.7587402,
+              "lng": -73.9786736
+            },
+            "borough": "Manhattan",
+            "category": "landmark",
+            "operating_hours": {
+              "monday": {
+                "open_time": "08:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "tuesday": {
+                "open_time": "08:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "wednesday": {
+                "open_time": "08:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "thursday": {
+                "open_time": "08:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "friday": {
+                "open_time": "08:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "saturday": {
+                "open_time": "08:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "sunday": {
+                "open_time": "08:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              }
+            },
+            "rating": 4.7,
+            "description": "Visitors explore the Art Deco complex of buildings, shop and dine at the concourse level, and ascend to the Top of the Rock observation deck for panoramic Manhattan views.",
+            "place_id": "ChIJ9U1mz_5YwokRosza1aAk0jM",
+            "is_outdoor": false,
+            "typical_visit_duration_minutes": 90,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 40.0,
+            "photo_highlight": "Top of the Rock observation deck with the Empire State Building framed against the Manhattan skyline",
+            "wheelchair_accessible": true,
+            "rainy_day_friendly": true,
+            "enrichment_source": "llm_enrichment"
+          },
+          "arrival_time": "10:41",
+          "departure_time": "12:11",
+          "duration_minutes": 90,
+          "transit_to_next": {
+            "origin": "Rockefeller Center",
+            "destination": "Bryant Park",
+            "mode": "subway",
+            "duration_minutes": 9,
+            "distance_km": 1.088,
+            "instructions": "",
+            "is_estimated": false
+          },
+          "description": "Rockefeller Center is 22 acres of Art Deco swagger right in the heart of midtown, home to NBC Studios, iconic public art, and the Top of the Rock observation deck with arguably the best views in the city (yes, better than the Empire State — fight me). The sunken plaza alone is worth a stroll, and the golden Prometheus statue is far more impressive in person than in every tourist photo you've seen. This is where New York flexes its architectural muscles.\n💡 Tip: Skip the Empire State Building and go to Top of the Rock instead — you actually get the Empire State Building IN your skyline view, the lines are shorter, and the three open-air observation levels beat a single enclosed deck any day.",
+          "is_meal_stop": false,
+          "meal_type": null,
+          "skipped": false,
+          "estimated_cost_usd": 40.0
+        },
+        {
+          "order": 4,
+          "location": {
+            "name": "Obao",
+            "address": "222 E 53rd St, New York, NY 10022",
+            "coordinates": null,
+            "borough": null,
+            "category": null,
+            "operating_hours": null,
+            "rating": null,
+            "description": "A vibrant Southeast Asian restaurant serving Thai and Vietnamese-inspired dishes including pho, banh mi, and creative noodle bowls in a stylish, casual setting.\n💡 Tip: Order the lemongrass chicken banh mi or the pad thai — both are consistently excellent. The lunch rush hits hard between 12:30 and 1:30pm, so aim to arrive by noon to grab a table without a wait.",
+            "place_id": null,
+            "is_outdoor": false,
+            "typical_visit_duration_minutes": 45,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 0.0,
+            "photo_highlight": "",
+            "wheelchair_accessible": null,
+            "rainy_day_friendly": false,
+            "enrichment_source": "default"
+          },
+          "arrival_time": "12:20",
+          "departure_time": "13:05",
+          "duration_minutes": 45,
+          "transit_to_next": null,
+          "description": "A vibrant Southeast Asian restaurant serving Thai and Vietnamese-inspired dishes including pho, banh mi, and creative noodle bowls in a stylish, casual setting.\n💡 Tip: Order the lemongrass chicken banh mi or the pad thai — both are consistently excellent. The lunch rush hits hard between 12:30 and 1:30pm, so aim to arrive by noon to grab a table without a wait.",
+          "is_meal_stop": true,
+          "meal_type": "lunch",
+          "skipped": false,
+          "estimated_cost_usd": 30.0
+        },
+        {
+          "order": 5,
+          "location": {
+            "name": "Bryant Park",
+            "address": "Bryant Park, New York, NY 10018, USA",
+            "coordinates": {
+              "lat": 40.7535367,
+              "lng": -73.9829529
+            },
+            "borough": "Manhattan",
+            "category": "park",
+            "operating_hours": {
+              "monday": {
+                "open_time": "07:00:00",
+                "close_time": "22:00:00",
+                "is_closed": false
+              },
+              "tuesday": {
+                "open_time": "07:00:00",
+                "close_time": "22:00:00",
+                "is_closed": false
+              },
+              "wednesday": {
+                "open_time": "07:00:00",
+                "close_time": "22:00:00",
+                "is_closed": false
+              },
+              "thursday": {
+                "open_time": "07:00:00",
+                "close_time": "22:00:00",
+                "is_closed": false
+              },
+              "friday": {
+                "open_time": "07:00:00",
+                "close_time": "22:00:00",
+                "is_closed": false
+              },
+              "saturday": {
+                "open_time": "07:00:00",
+                "close_time": "22:00:00",
+                "is_closed": false
+              },
+              "sunday": {
+                "open_time": "07:00:00",
+                "close_time": "22:00:00",
+                "is_closed": false
+              }
+            },
+            "rating": 4.7,
+            "description": "Visitors relax on the famous movable green chairs, grab food from the kiosks, and enjoy seasonal events like the winter holiday market and summer movie nights on the lawn.",
+            "place_id": "ChIJvbGg56pZwokRp_E3JbivnLQ",
+            "is_outdoor": true,
+            "typical_visit_duration_minutes": 60,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 0.0,
+            "photo_highlight": "The lawn facing the New York Public Library building's rear facade",
+            "wheelchair_accessible": true,
+            "rainy_day_friendly": false,
+            "enrichment_source": "llm_enrichment"
+          },
+          "arrival_time": "13:05",
+          "departure_time": "14:05",
+          "duration_minutes": 60,
+          "transit_to_next": {
+            "origin": "Bryant Park",
+            "destination": "Koreatown",
+            "mode": "subway",
+            "duration_minutes": 9,
+            "distance_km": 1.093,
+            "instructions": "",
+            "is_estimated": false
+          },
+          "description": "Tucked behind the New York Public Library like a secret garden that somehow ended up in the middle of midtown, Bryant Park is a genuine oasis of green surrounded by skyscrapers. Grab a coffee from one of the kiosks, snag a free chair (they're movable — it's a whole thing New Yorkers love), and watch the city decompress around you. It's the rare NYC spot where you can actually exhale.\n💡 Tip: The free Wi-Fi here is legitimately good, and the movable chairs and tables mean you can arrange your own little corner of the park — a rare luxury in a city where personal space is a myth.",
+          "is_meal_stop": false,
+          "meal_type": null,
+          "skipped": false,
+          "estimated_cost_usd": 0.0
+        },
+        {
+          "order": 6,
+          "location": {
+            "name": "Koreatown",
+            "address": "Koreatown, New York, NY 10001, USA",
+            "coordinates": {
+              "lat": 40.7477385,
+              "lng": -73.98689379999999
+            },
+            "borough": "Manhattan",
+            "category": "neighborhood",
+            "operating_hours": {
+              "monday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "tuesday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "wednesday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "thursday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "friday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "saturday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "sunday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              }
+            },
+            "rating": 4.3,
+            "description": "Visitors eat, drink, and shop along a dense stretch of 32nd Street between Fifth Avenue and Broadway, packed with Korean restaurants, karaoke bars, and BBQ spots open late into the night.",
+            "place_id": "ChIJ_f1FDqlZwokRqCItRNuQIKs",
+            "is_outdoor": false,
+            "typical_visit_duration_minutes": 120,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 0.0,
+            "photo_highlight": "The 'Korea Way' street sign and neon-lit restaurant facades on West 32nd Street at night",
+            "wheelchair_accessible": true,
+            "rainy_day_friendly": true,
+            "enrichment_source": "llm_enrichment"
+          },
+          "arrival_time": "14:14",
+          "departure_time": "16:14",
+          "duration_minutes": 120,
+          "transit_to_next": {
+            "origin": "Koreatown",
+            "destination": "Times Square",
+            "mode": "subway",
+            "duration_minutes": 10,
+            "distance_km": 1.944,
+            "instructions": "",
+            "is_estimated": false
+          },
+          "description": "Squeezed onto a single block of 32nd Street between Fifth and Sixth Avenue, NYC's Koreatown punches so far above its weight it's almost absurd — this one block has more great food per square foot than most entire neighborhoods. Go for Korean BBQ at lunch when prices are lower, or dive into a steaming bowl of soon tofu jjigae to fuel the rest of your afternoon. The karaoke bars are already open if you're feeling bold, and no one here will judge you.\n💡 Tip: Hit up Kang Ho Dong Baekjeong or Jongro BBQ for tabletop Korean BBQ at lunch — you get the full experience at a fraction of the dinner price, and the wait times are dramatically shorter than evenings.",
+          "is_meal_stop": false,
+          "meal_type": null,
+          "skipped": false,
+          "estimated_cost_usd": 0.0
+        },
+        {
+          "order": 7,
+          "location": {
+            "name": "Times Square",
+            "address": "Manhattan, NY 10036, USA",
+            "coordinates": {
+              "lat": 40.7579747,
+              "lng": -73.9855426
+            },
+            "borough": "Manhattan",
+            "category": "landmark",
+            "operating_hours": {
+              "monday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "tuesday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "wednesday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "thursday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "friday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "saturday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "sunday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              }
+            },
+            "rating": 4.3,
+            "description": "Visitors walk through the neon-lit pedestrian plazas, watch street performers, and take in the massive illuminated billboards at the crossroads of Broadway and 7th Avenue.",
+            "place_id": "ChIJmQJIxlVYwokRLgeuocVOGVU",
+            "is_outdoor": true,
+            "typical_visit_duration_minutes": 45,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 0.0,
+            "photo_highlight": "The red TKTS bleacher steps with the full billboard skyline behind you facing north",
+            "wheelchair_accessible": true,
+            "rainy_day_friendly": false,
+            "enrichment_source": "llm_enrichment"
+          },
+          "arrival_time": "16:24",
+          "departure_time": "17:09",
+          "duration_minutes": 45,
+          "transit_to_next": null,
+          "description": "Look, every New Yorker will tell you to avoid Times Square, and every New Yorker secretly finds it at least a little bit electric — the sheer sensory overload of 40-story billboards, street performers, and 300,000 daily visitors is genuinely unlike anything else on earth. Hit it in the late afternoon when the light bounces off the screens in that golden-hour chaos that somehow looks incredible in photos. You've earned the right to be a tourist here after a full day of doing it right.\n💡 Tip: Stand on the TKTS red staircase on the south end of the square — it's free to climb, gives you an elevated view over the whole spectacle, and is where locals actually go to people-watch without getting trampled on the sidewalk.",
+          "is_meal_stop": false,
+          "meal_type": null,
+          "skipped": false,
+          "estimated_cost_usd": 0.0
+        }
+      ],
+      "total_transit_minutes": 39,
+      "total_visit_minutes": 450,
+      "start_time": "09:00",
+      "end_time": "21:00",
+      "weather": {
+        "condition": "cloudy",
+        "temperature_f": 57.16,
+        "description": "overcast clouds",
+        "icon": "04n",
+        "humidity": 82,
+        "wind_speed_mph": 12.59
+      },
+      "triaged_locations": [],
+      "total_estimated_cost_usd": 111.6,
+      "total_walking_km": 0.0,
+      "accessibility_notes": "",
+      "group_size": 1
+    }
+  ],
+  "metadata": {
+    "total_locations_input": 5,
+    "total_locations_scheduled": 7,
+    "total_locations_triaged": 0,
+    "llm_model_used": "anthropic/claude-sonnet-4.6",
+    "transit_data_source": "google_maps",
+    "generation_time_seconds": 48.85
+  }
+}

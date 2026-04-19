@@ -1,0 +1,467 @@
+{
+  "days": [
+    {
+      "day_number": 1,
+      "date": null,
+      "title": "A Day in Brooklyn",
+      "summary": "Brooklyn is an entire universe packed into one borough, and this itinerary takes you from cobblestoned waterfront glamour in DUMBO all the way down to the salty, sun-soaked shores of Coney Island — with a lush park and a little taste of Russia sandwiched in between. You'll cover art, nature, borscht, and boardwalk rides all in one glorious day, proving that Manhattan is wildly overrated. Lace up your walking shoes, charge your phone, and prepare to fall embarrassingly in love with Kings County.",
+      "stops": [
+        {
+          "order": 1,
+          "location": {
+            "name": "Superfine",
+            "address": "126 Front St, Brooklyn, NY 11201",
+            "coordinates": null,
+            "borough": null,
+            "category": null,
+            "operating_hours": null,
+            "rating": null,
+            "description": "A beloved DUMBO neighborhood staple with a relaxed, artsy vibe serving hearty American brunch fare in a converted warehouse space with exposed brick and warm lighting.\n💡 Tip: Arrive right when they open to snag a table without a wait — weekends fill up fast. Order the shakshuka or the French toast, both are crowd favorites that keep you full for a long morning of walking.",
+            "place_id": null,
+            "is_outdoor": false,
+            "typical_visit_duration_minutes": 45,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 0.0,
+            "photo_highlight": "",
+            "wheelchair_accessible": null,
+            "rainy_day_friendly": false,
+            "enrichment_source": "default"
+          },
+          "arrival_time": "09:00",
+          "departure_time": "09:45",
+          "duration_minutes": 45,
+          "transit_to_next": null,
+          "description": "A beloved DUMBO neighborhood staple with a relaxed, artsy vibe serving hearty American brunch fare in a converted warehouse space with exposed brick and warm lighting.\n💡 Tip: Arrive right when they open to snag a table without a wait — weekends fill up fast. Order the shakshuka or the French toast, both are crowd favorites that keep you full for a long morning of walking.",
+          "is_meal_stop": true,
+          "meal_type": "breakfast",
+          "skipped": false,
+          "estimated_cost_usd": 30.0
+        },
+        {
+          "order": 2,
+          "location": {
+            "name": "DUMBO",
+            "address": "Dumbo, Brooklyn, NY 11201, USA",
+            "coordinates": {
+              "lat": 40.7033164,
+              "lng": -73.9881451
+            },
+            "borough": "Brooklyn",
+            "category": "neighborhood",
+            "operating_hours": {
+              "monday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "tuesday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "wednesday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "thursday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "friday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "saturday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "sunday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              }
+            },
+            "rating": 4.7,
+            "description": "Visitors explore cobblestone streets lined with converted warehouses, independent galleries, and boutiques while taking in iconic views of the Manhattan Bridge and Brooklyn Bridge framed by the archways on Washington Street.",
+            "place_id": "ChIJ-7A-bzFawokRw8mvHCzZsc4",
+            "is_outdoor": true,
+            "typical_visit_duration_minutes": 120,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 0.0,
+            "photo_highlight": "Washington Street between Water and Front Streets, where the Manhattan Bridge towers perfectly frame the cobblestone road",
+            "wheelchair_accessible": true,
+            "rainy_day_friendly": false,
+            "enrichment_source": "llm_enrichment"
+          },
+          "arrival_time": "09:45",
+          "departure_time": "11:45",
+          "duration_minutes": 120,
+          "transit_to_next": {
+            "origin": "DUMBO",
+            "destination": "Prospect Park",
+            "mode": "subway",
+            "duration_minutes": 35,
+            "distance_km": 7.267,
+            "instructions": "",
+            "is_estimated": false
+          },
+          "description": "Tucked under the Manhattan and Brooklyn Bridges, DUMBO is where Instagram was basically invented — that shot down Washington Street with the Manhattan Bridge perfectly framed between the cobblestone buildings is worth every tourist elbow you'll throw to get it. Beyond the photo ops, the neighborhood is packed with excellent coffee shops, the Brooklyn Bridge Park piers, and Jane's Carousel spinning elegantly in its glass pavilion right on the waterfront. The views of lower Manhattan from here are genuinely jaw-dropping, especially in the soft morning light.\n💡 Tip: Get there right at 9am before the tour groups descend — Washington Street is blissfully empty and the light is perfect for that iconic bridge shot.",
+          "is_meal_stop": false,
+          "meal_type": null,
+          "skipped": false,
+          "estimated_cost_usd": 0.0
+        },
+        {
+          "order": 3,
+          "location": {
+            "name": "Lea",
+            "address": "1022 Cortelyou Rd, Brooklyn, NY 11218",
+            "coordinates": null,
+            "borough": null,
+            "category": null,
+            "operating_hours": null,
+            "rating": null,
+            "description": "A cozy Italian neighborhood restaurant near Prospect Park serving wood-fired pizzas, fresh pastas, and seasonal small plates in a warm, intimate setting.\n💡 Tip: The wood-fired pizza Margherita is deceptively simple but outstanding — don't overlook it for something fancier. Ask for a seat near the window for the best light and people-watching on Cortelyou Road.",
+            "place_id": null,
+            "is_outdoor": false,
+            "typical_visit_duration_minutes": 45,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 0.0,
+            "photo_highlight": "",
+            "wheelchair_accessible": null,
+            "rainy_day_friendly": false,
+            "enrichment_source": "default"
+          },
+          "arrival_time": "12:20",
+          "departure_time": "13:05",
+          "duration_minutes": 45,
+          "transit_to_next": null,
+          "description": "A cozy Italian neighborhood restaurant near Prospect Park serving wood-fired pizzas, fresh pastas, and seasonal small plates in a warm, intimate setting.\n💡 Tip: The wood-fired pizza Margherita is deceptively simple but outstanding — don't overlook it for something fancier. Ask for a seat near the window for the best light and people-watching on Cortelyou Road.",
+          "is_meal_stop": true,
+          "meal_type": "lunch",
+          "skipped": false,
+          "estimated_cost_usd": 30.0
+        },
+        {
+          "order": 4,
+          "location": {
+            "name": "Prospect Park",
+            "address": "Prospect Park, Brooklyn, NY, USA",
+            "coordinates": {
+              "lat": 40.6602037,
+              "lng": -73.9689558
+            },
+            "borough": "Brooklyn",
+            "category": "park",
+            "operating_hours": {
+              "monday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "tuesday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "wednesday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "thursday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "friday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "saturday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "sunday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              }
+            },
+            "rating": 4.8,
+            "description": "Visitors walk, jog, bike, picnic, and enjoy the lake, meadows, and wooded trails across Brooklyn's beloved 585-acre Frederick Law Olmsted-designed park.",
+            "place_id": "ChIJQwRohxBbwokRmHrfAMb3ixc",
+            "is_outdoor": true,
+            "typical_visit_duration_minutes": 90,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 0.0,
+            "photo_highlight": "Boathouse reflected in the Prospect Park Lake",
+            "wheelchair_accessible": true,
+            "rainy_day_friendly": false,
+            "enrichment_source": "llm_enrichment"
+          },
+          "arrival_time": "13:05",
+          "departure_time": "14:35",
+          "duration_minutes": 90,
+          "transit_to_next": {
+            "origin": "Prospect Park",
+            "destination": "Brighton Beach",
+            "mode": "subway",
+            "duration_minutes": 36,
+            "distance_km": 10.369,
+            "instructions": "",
+            "is_estimated": false
+          },
+          "description": "Designed by the same duo behind Central Park (Olmsted and Vaux, look them up), Prospect Park is arguably their better work — locals will die on this hill, literally and figuratively. The Long Meadow stretches nearly a mile of open green space, the Boathouse is gorgeous, and the Ravine is Brooklyn's only remaining forest, which feels absolutely surreal to stumble upon mid-borough. On a weekday morning it's peaceful enough to forget that eight million people live nearby.\n💡 Tip: Enter at Grand Army Plaza to walk through the stunning Beaux-Arts arch, then cut through to the Picnic House side for the best meadow views with fewer crowds.",
+          "is_meal_stop": false,
+          "meal_type": null,
+          "skipped": false,
+          "estimated_cost_usd": 0.0
+        },
+        {
+          "order": 5,
+          "location": {
+            "name": "Brighton Beach",
+            "address": "Brighton Beach, Brooklyn, NY, USA",
+            "coordinates": {
+              "lat": 40.5780706,
+              "lng": -73.9596565
+            },
+            "borough": "Brooklyn",
+            "category": "beach",
+            "operating_hours": {
+              "monday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "tuesday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "wednesday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "thursday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "friday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "saturday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "sunday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              }
+            },
+            "rating": 4.2,
+            "description": "Visitors stroll the boardwalk, swim at the public beach, and browse Russian and Eastern European shops, restaurants, and markets along Brighton Beach Avenue beneath the elevated subway tracks.",
+            "place_id": "ChIJ8aoPH0JEwokR_DRDfKT03K0",
+            "is_outdoor": true,
+            "typical_visit_duration_minutes": 120,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 0.0,
+            "photo_highlight": "The view looking west along the boardwalk toward Coney Island with the ocean on one side and the neighborhood skyline on the other",
+            "wheelchair_accessible": true,
+            "rainy_day_friendly": false,
+            "enrichment_source": "llm_enrichment"
+          },
+          "arrival_time": "15:11",
+          "departure_time": "17:11",
+          "duration_minutes": 120,
+          "transit_to_next": {
+            "origin": "Brighton Beach",
+            "destination": "Coney Island Boardwalk",
+            "mode": "subway",
+            "duration_minutes": 14,
+            "distance_km": 1.938,
+            "instructions": "",
+            "is_estimated": false
+          },
+          "description": "Step off the B or Q train at Brighton Beach and you've essentially teleported to a seaside neighborhood in the former Soviet Union — the signs are in Russian, the bakeries are stacked with black bread and pastries, and the boardwalk babushkas are absolutely not here for your nonsense. Grab lunch at one of the legendary restaurants like Tatiana or Volna, where the portions are obscene and the food is deeply, soulfully delicious. It's one of the most culturally distinct neighborhoods in all of New York City and criminally undervisited by people who don't already live there.\n💡 Tip: Pop into any of the storefronts along Brighton Beach Avenue under the elevated train for cheap, incredible Eastern European deli items — the smoked fish and pickled everything will change your life.",
+          "is_meal_stop": false,
+          "meal_type": null,
+          "skipped": false,
+          "estimated_cost_usd": 0.0
+        },
+        {
+          "order": 6,
+          "location": {
+            "name": "Coney Island Boardwalk",
+            "address": "Riegelmann Boardwalk, Brooklyn, NY, USA",
+            "coordinates": {
+              "lat": 40.5732941,
+              "lng": -73.9787945
+            },
+            "borough": "Brooklyn",
+            "category": "beach",
+            "operating_hours": {
+              "monday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "tuesday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "wednesday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "thursday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "friday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "saturday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              },
+              "sunday": {
+                "open_time": "00:00:00",
+                "close_time": "23:59:00",
+                "is_closed": false
+              }
+            },
+            "rating": 4.3,
+            "description": "Visitors stroll the 2.7-mile wooden boardwalk along the Atlantic Ocean, taking in views of the beach, amusement rides, and classic food stands like Nathan's Famous.",
+            "place_id": "ChIJKfufpEBEwokRzBrF-F05LkY",
+            "is_outdoor": true,
+            "typical_visit_duration_minutes": 120,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 0.0,
+            "photo_highlight": "View of the Wonder Wheel and Parachute Jump from the boardwalk near KeySpan Park",
+            "wheelchair_accessible": true,
+            "rainy_day_friendly": false,
+            "enrichment_source": "llm_enrichment"
+          },
+          "arrival_time": "17:25",
+          "departure_time": "19:25",
+          "duration_minutes": 120,
+          "transit_to_next": null,
+          "description": "Coney Island is gloriously, defiantly tacky in the best possible way — the Cyclone roller coaster has been rattling riders since 1927, the Wonder Wheel offers sweeping ocean views, and the whole place smells like funnel cake and sunscreen in a way that hits some primal nostalgia nerve. The boardwalk itself stretches for miles and is perfect for a late-afternoon stroll as the crowds thin out and the golden hour light turns everything cinematic. It's part amusement park, part beach, part living museum of old New York, and there is truly nowhere else like it on earth.\n💡 Tip: Nathan's Famous on the corner of Surf and Stillwell is non-negotiable for a hot dog, but skip the long main counter line and order from the smaller window around the side — same dogs, half the wait.",
+          "is_meal_stop": false,
+          "meal_type": null,
+          "skipped": false,
+          "estimated_cost_usd": 0.0
+        }
+      ],
+      "total_transit_minutes": 85,
+      "total_visit_minutes": 540,
+      "start_time": "09:00",
+      "end_time": "21:00",
+      "weather": {
+        "condition": "cloudy",
+        "temperature_f": 57.16,
+        "description": "overcast clouds",
+        "icon": "04n",
+        "humidity": 82,
+        "wind_speed_mph": 12.59
+      },
+      "triaged_locations": [
+        {
+          "location": {
+            "name": "Smorgasburg Williamsburg",
+            "address": "90 Kent Ave, Brooklyn, NY 11211, USA",
+            "coordinates": {
+              "lat": 40.7210981,
+              "lng": -73.9625824
+            },
+            "borough": "Brooklyn",
+            "category": "market",
+            "operating_hours": {
+              "monday": {
+                "open_time": "09:00:00",
+                "close_time": "21:00:00",
+                "is_closed": true
+              },
+              "tuesday": {
+                "open_time": "09:00:00",
+                "close_time": "21:00:00",
+                "is_closed": true
+              },
+              "wednesday": {
+                "open_time": "09:00:00",
+                "close_time": "21:00:00",
+                "is_closed": true
+              },
+              "thursday": {
+                "open_time": "09:00:00",
+                "close_time": "21:00:00",
+                "is_closed": true
+              },
+              "friday": {
+                "open_time": "09:00:00",
+                "close_time": "21:00:00",
+                "is_closed": true
+              },
+              "saturday": {
+                "open_time": "11:00:00",
+                "close_time": "18:00:00",
+                "is_closed": false
+              },
+              "sunday": {
+                "open_time": "09:00:00",
+                "close_time": "21:00:00",
+                "is_closed": true
+              }
+            },
+            "rating": 4.4,
+            "description": "Visitors browse and eat their way through dozens of local food vendors selling everything from lobster rolls to ramen burgers along the Williamsburg waterfront every Saturday.",
+            "place_id": "ChIJ9-C4sWdZwokRjDucHJ5DepI",
+            "is_outdoor": true,
+            "typical_visit_duration_minutes": 90,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 0.0,
+            "photo_highlight": "Food stalls with the Manhattan skyline visible across the East River in the background",
+            "wheelchair_accessible": true,
+            "rainy_day_friendly": false,
+            "enrichment_source": "llm_enrichment"
+          },
+          "reason": "Opens at 11:00 AM — too long to wait (120 min)",
+          "criteria": "geographic",
+          "suggested_day": null
+        }
+      ],
+      "total_estimated_cost_usd": 68.7,
+      "total_walking_km": 0.0,
+      "accessibility_notes": "",
+      "group_size": 1
+    }
+  ],
+  "metadata": {
+    "total_locations_input": 5,
+    "total_locations_scheduled": 6,
+    "total_locations_triaged": 1,
+    "llm_model_used": "anthropic/claude-sonnet-4.6",
+    "transit_data_source": "google_maps",
+    "generation_time_seconds": 43.87
+  }
+}

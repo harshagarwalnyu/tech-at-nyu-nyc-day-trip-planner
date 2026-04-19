@@ -1,0 +1,639 @@
+{
+  "days": [
+    {
+      "day_number": 1,
+      "date": null,
+      "title": "A Day in Manhattan",
+      "summary": "Buckle up for a full-throttle plunge into Manhattan's world-class museum corridor, where you'll go from cutting-edge design to gilded Klimts to Picasso before the sun sets — all within a few glorious blocks of Museum Mile. This itinerary is basically a greatest-hits album for your eyeballs, packing five iconic institutions into one unforgettable day without a single wasted step. Wear comfortable shoes, bring your appetite for beauty, and prepare to have your brain thoroughly rearranged.",
+      "stops": [
+        {
+          "order": 1,
+          "location": {
+            "name": "Café Sabarsky",
+            "address": "1048 Fifth Avenue, New York, NY 10028",
+            "coordinates": null,
+            "borough": null,
+            "category": null,
+            "operating_hours": null,
+            "rating": null,
+            "description": "A Viennese café inside the Neue Galerie building, offering authentic Austrian pastries, coffee, and light breakfast fare in an elegant early 20th-century setting.\n💡 Tip: Arrive right when it opens at 9am to snag a table without a wait. Order the Melange (Viennese coffee with steamed milk) and the Apfelstrudel — they are the standout items on the menu.",
+            "place_id": null,
+            "is_outdoor": false,
+            "typical_visit_duration_minutes": 45,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 0.0,
+            "photo_highlight": "",
+            "wheelchair_accessible": null,
+            "rainy_day_friendly": false,
+            "enrichment_source": "default"
+          },
+          "arrival_time": "10:00",
+          "departure_time": "10:45",
+          "duration_minutes": 45,
+          "transit_to_next": null,
+          "description": "A Viennese café inside the Neue Galerie building, offering authentic Austrian pastries, coffee, and light breakfast fare in an elegant early 20th-century setting.\n💡 Tip: Arrive right when it opens at 9am to snag a table without a wait. Order the Melange (Viennese coffee with steamed milk) and the Apfelstrudel — they are the standout items on the menu.",
+          "is_meal_stop": true,
+          "meal_type": "breakfast",
+          "skipped": false,
+          "estimated_cost_usd": 30.0
+        },
+        {
+          "order": 2,
+          "location": {
+            "name": "Cooper Hewitt Smithsonian Design Museum",
+            "address": "2 E 91st St, New York, NY 10128, USA",
+            "coordinates": {
+              "lat": 40.7843958,
+              "lng": -73.9578732
+            },
+            "borough": "Manhattan",
+            "category": "museum",
+            "operating_hours": {
+              "monday": {
+                "open_time": "09:00:00",
+                "close_time": "21:00:00",
+                "is_closed": true
+              },
+              "tuesday": {
+                "open_time": "10:00:00",
+                "close_time": "18:00:00",
+                "is_closed": false
+              },
+              "wednesday": {
+                "open_time": "10:00:00",
+                "close_time": "18:00:00",
+                "is_closed": false
+              },
+              "thursday": {
+                "open_time": "10:00:00",
+                "close_time": "18:00:00",
+                "is_closed": false
+              },
+              "friday": {
+                "open_time": "10:00:00",
+                "close_time": "21:00:00",
+                "is_closed": false
+              },
+              "saturday": {
+                "open_time": "10:00:00",
+                "close_time": "18:00:00",
+                "is_closed": false
+              },
+              "sunday": {
+                "open_time": "10:00:00",
+                "close_time": "18:00:00",
+                "is_closed": false
+              }
+            },
+            "rating": 4.4,
+            "description": "Visitors explore interactive design exhibitions across the historic Carnegie Mansion, using digital stylus pens to collect and remix designs throughout the galleries.",
+            "place_id": "ChIJsT8qSaJYwokR-m20OGJUKCA",
+            "is_outdoor": false,
+            "typical_visit_duration_minutes": 120,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 18.0,
+            "photo_highlight": "The ornate Andrew Carnegie Mansion facade and entrance on 91st Street",
+            "wheelchair_accessible": true,
+            "rainy_day_friendly": true,
+            "enrichment_source": "llm_enrichment"
+          },
+          "arrival_time": "10:45",
+          "departure_time": "12:45",
+          "duration_minutes": 120,
+          "transit_to_next": {
+            "origin": "Cooper Hewitt Smithsonian Design Museum",
+            "destination": "Neue Galerie New York",
+            "mode": "walk",
+            "duration_minutes": 4,
+            "distance_km": 0.61,
+            "instructions": "",
+            "is_estimated": false
+          },
+          "description": "Housed in the jaw-dropping Carnegie Mansion, Cooper Hewitt is the only museum in the US dedicated entirely to design — and it's way cooler than it sounds. The interactive Pen lets you collect any object in the museum digitally and then design your own wallpaper on giant touchscreen tables, making this a surprisingly hands-on, playful experience even for non-design nerds.\n💡 Tip: Don't skip the Immersion Room on the second floor — it's a fully interactive wallpaper design studio that's basically a legal way to feel like a creative genius for 20 minutes.",
+          "is_meal_stop": false,
+          "meal_type": null,
+          "skipped": false,
+          "estimated_cost_usd": 18.0
+        },
+        {
+          "order": 3,
+          "location": {
+            "name": "Sushi of Gari 46",
+            "address": "347 West 46th Street, New York, NY 10036",
+            "coordinates": null,
+            "borough": null,
+            "category": null,
+            "operating_hours": null,
+            "rating": null,
+            "description": "A well-regarded Japanese sushi restaurant known for creative chef's choice omakase-style preparations and fresh fish at accessible prices for the quality offered.\n💡 Tip: Order the chef's choice nigiri platter rather than building your own — the kitchen's creative toppings like tomato salsa on tuna are what make Gari famous and are well worth the slightly higher price.",
+            "place_id": null,
+            "is_outdoor": false,
+            "typical_visit_duration_minutes": 45,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 0.0,
+            "photo_highlight": "",
+            "wheelchair_accessible": null,
+            "rainy_day_friendly": false,
+            "enrichment_source": "default"
+          },
+          "arrival_time": "12:49",
+          "departure_time": "13:34",
+          "duration_minutes": 45,
+          "transit_to_next": null,
+          "description": "A well-regarded Japanese sushi restaurant known for creative chef's choice omakase-style preparations and fresh fish at accessible prices for the quality offered.\n💡 Tip: Order the chef's choice nigiri platter rather than building your own — the kitchen's creative toppings like tomato salsa on tuna are what make Gari famous and are well worth the slightly higher price.",
+          "is_meal_stop": true,
+          "meal_type": "lunch",
+          "skipped": false,
+          "estimated_cost_usd": 30.0
+        },
+        {
+          "order": 4,
+          "location": {
+            "name": "Neue Galerie New York",
+            "address": "1048 5th Ave, New York, NY 10028, USA",
+            "coordinates": {
+              "lat": 40.781264,
+              "lng": -73.9603267
+            },
+            "borough": "Manhattan",
+            "category": "museum",
+            "operating_hours": {
+              "monday": {
+                "open_time": "09:00:00",
+                "close_time": "21:00:00",
+                "is_closed": true
+              },
+              "tuesday": {
+                "open_time": "09:00:00",
+                "close_time": "21:00:00",
+                "is_closed": true
+              },
+              "wednesday": {
+                "open_time": "11:00:00",
+                "close_time": "18:00:00",
+                "is_closed": false
+              },
+              "thursday": {
+                "open_time": "11:00:00",
+                "close_time": "20:00:00",
+                "is_closed": false
+              },
+              "friday": {
+                "open_time": "11:00:00",
+                "close_time": "18:00:00",
+                "is_closed": false
+              },
+              "saturday": {
+                "open_time": "11:00:00",
+                "close_time": "18:00:00",
+                "is_closed": false
+              },
+              "sunday": {
+                "open_time": "11:00:00",
+                "close_time": "18:00:00",
+                "is_closed": false
+              }
+            },
+            "rating": 4.6,
+            "description": "Visitors explore early 20th-century German and Austrian fine and decorative arts, including Klimt's iconic 'Portrait of Adele Bloch-Bauer I', across a Beaux-Arts mansion on Museum Mile.",
+            "place_id": "ChIJ01_9-ZdYwokRL2JrA28GJp8",
+            "is_outdoor": false,
+            "typical_visit_duration_minutes": 90,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 25.0,
+            "photo_highlight": "Klimt's 'Portrait of Adele Bloch-Bauer I' on the second floor gallery",
+            "wheelchair_accessible": true,
+            "rainy_day_friendly": true,
+            "enrichment_source": "llm_enrichment"
+          },
+          "arrival_time": "13:34",
+          "departure_time": "15:04",
+          "duration_minutes": 90,
+          "transit_to_next": {
+            "origin": "Neue Galerie New York",
+            "destination": "The Metropolitan Museum of Art",
+            "mode": "walk",
+            "duration_minutes": 5,
+            "distance_km": 0.336,
+            "instructions": "",
+            "is_estimated": false
+          },
+          "description": "This intimate Beaux-Arts townhouse is laser-focused on early 20th-century German and Austrian art, and it absolutely nails the brief — Klimt's 'Portrait of Adele Bloch-Bauer I' (yes, the $135 million painting) lives here and will stop you dead in your tracks. The scale of the collection is perfectly human, meaning you won't suffer the museum fatigue that plagues its gigantic neighbors down the street.\n💡 Tip: The Café Sabarsky on the ground floor serves legendary Viennese coffee and strudel — grab a window seat if you can, because it feels like a portal straight to 1910 Vienna.",
+          "is_meal_stop": false,
+          "meal_type": null,
+          "skipped": false,
+          "estimated_cost_usd": 25.0
+        },
+        {
+          "order": 5,
+          "location": {
+            "name": "The Metropolitan Museum of Art",
+            "address": "1000 5th Ave, New York, NY 10028, USA",
+            "coordinates": {
+              "lat": 40.7794366,
+              "lng": -73.963244
+            },
+            "borough": "Manhattan",
+            "category": "museum",
+            "operating_hours": {
+              "monday": {
+                "open_time": "09:00:00",
+                "close_time": "21:00:00",
+                "is_closed": true
+              },
+              "tuesday": {
+                "open_time": "10:00:00",
+                "close_time": "17:00:00",
+                "is_closed": false
+              },
+              "wednesday": {
+                "open_time": "10:00:00",
+                "close_time": "17:00:00",
+                "is_closed": false
+              },
+              "thursday": {
+                "open_time": "10:00:00",
+                "close_time": "17:00:00",
+                "is_closed": false
+              },
+              "friday": {
+                "open_time": "10:00:00",
+                "close_time": "21:00:00",
+                "is_closed": false
+              },
+              "saturday": {
+                "open_time": "10:00:00",
+                "close_time": "21:00:00",
+                "is_closed": false
+              },
+              "sunday": {
+                "open_time": "10:00:00",
+                "close_time": "17:00:00",
+                "is_closed": false
+              }
+            },
+            "rating": 4.8,
+            "description": "Visitors explore over 5,000 years of art across 17 curatorial departments spanning Egyptian antiquities, European paintings, arms and armor, and modern art.",
+            "place_id": "ChIJb8Jg9pZYwokR-qHGtvSkLzs",
+            "is_outdoor": false,
+            "typical_visit_duration_minutes": 180,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 30.0,
+            "photo_highlight": "The Great Hall's soaring Beaux-Arts arches and fresh flower arrangements at the central information desk",
+            "wheelchair_accessible": true,
+            "rainy_day_friendly": true,
+            "enrichment_source": "llm_enrichment"
+          },
+          "arrival_time": "15:09",
+          "departure_time": "18:09",
+          "duration_minutes": 180,
+          "transit_to_next": {
+            "origin": "The Metropolitan Museum of Art",
+            "destination": "The Frick Collection",
+            "mode": "subway",
+            "duration_minutes": 8,
+            "distance_km": 1.08,
+            "instructions": "",
+            "is_estimated": false
+          },
+          "description": "The Met is essentially a small country disguised as a museum, with over two million objects spanning 5,000 years of human civilization — so yes, you could live here and still not see everything. For your three-hour window, pick two or three wings you actually care about rather than trying to 'do' the whole thing, because that way lies madness and sore feet.\n💡 Tip: The Roof Garden (open seasonally) offers a cocktail bar with arguably the best view of Central Park's skyline in the city — take five minutes to go up there and you'll thank yourself forever.",
+          "is_meal_stop": false,
+          "meal_type": null,
+          "skipped": false,
+          "estimated_cost_usd": 30.0
+        },
+        {
+          "order": 6,
+          "location": {
+            "name": "Taboon",
+            "address": "773 Tenth Avenue, New York, NY 10019",
+            "coordinates": null,
+            "borough": null,
+            "category": null,
+            "operating_hours": null,
+            "rating": null,
+            "description": "A beloved Middle Eastern and Mediterranean restaurant in Hell's Kitchen known for its wood-fired flatbreads, mezze, and hearty mains cooked in a traditional taboon oven.\n💡 Tip: Start with the namesake taboon bread straight from the oven with hummus and roasted vegetables — it arrives hot and is not to be missed. Make a reservation in advance as it fills up quickly on weekends.",
+            "place_id": null,
+            "is_outdoor": false,
+            "typical_visit_duration_minutes": 45,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 0.0,
+            "photo_highlight": "",
+            "wheelchair_accessible": null,
+            "rainy_day_friendly": false,
+            "enrichment_source": "default"
+          },
+          "arrival_time": "18:17",
+          "departure_time": "19:02",
+          "duration_minutes": 45,
+          "transit_to_next": null,
+          "description": "A beloved Middle Eastern and Mediterranean restaurant in Hell's Kitchen known for its wood-fired flatbreads, mezze, and hearty mains cooked in a traditional taboon oven.\n💡 Tip: Start with the namesake taboon bread straight from the oven with hummus and roasted vegetables — it arrives hot and is not to be missed. Make a reservation in advance as it fills up quickly on weekends.",
+          "is_meal_stop": true,
+          "meal_type": "dinner",
+          "skipped": false,
+          "estimated_cost_usd": 30.0
+        },
+        {
+          "order": 7,
+          "location": {
+            "name": "The Frick Collection",
+            "address": "1 E 70th St, New York, NY 10021, USA",
+            "coordinates": {
+              "lat": 40.7710857,
+              "lng": -73.9673861
+            },
+            "borough": "Manhattan",
+            "category": "museum",
+            "operating_hours": {
+              "monday": {
+                "open_time": "09:00:00",
+                "close_time": "21:00:00",
+                "is_closed": true
+              },
+              "tuesday": {
+                "open_time": "10:00:00",
+                "close_time": "18:00:00",
+                "is_closed": false
+              },
+              "wednesday": {
+                "open_time": "10:00:00",
+                "close_time": "18:00:00",
+                "is_closed": false
+              },
+              "thursday": {
+                "open_time": "10:00:00",
+                "close_time": "20:00:00",
+                "is_closed": false
+              },
+              "friday": {
+                "open_time": "10:00:00",
+                "close_time": "18:00:00",
+                "is_closed": false
+              },
+              "saturday": {
+                "open_time": "10:00:00",
+                "close_time": "18:00:00",
+                "is_closed": false
+              },
+              "sunday": {
+                "open_time": "10:00:00",
+                "close_time": "18:00:00",
+                "is_closed": false
+              }
+            },
+            "rating": 4.8,
+            "description": "Visitors tour the opulent Gilded Age mansion of Henry Clay Frick, viewing Old Masters paintings by Vermeer, Rembrandt, and Velázquez displayed in period-furnished rooms.",
+            "place_id": "ChIJHRH97uxYwokR6CBeDyn1jtg",
+            "is_outdoor": false,
+            "typical_visit_duration_minutes": 120,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 30.0,
+            "photo_highlight": "The Garden Court atrium with its fountain and skylight",
+            "wheelchair_accessible": true,
+            "rainy_day_friendly": true,
+            "enrichment_source": "llm_enrichment"
+          },
+          "arrival_time": "19:02",
+          "departure_time": "20:15",
+          "duration_minutes": 73,
+          "transit_to_next": {
+            "origin": "The Frick Collection",
+            "destination": "Museum of Modern Art (MoMA)",
+            "mode": "subway",
+            "duration_minutes": 12,
+            "distance_km": 1.679,
+            "instructions": "",
+            "is_estimated": false
+          },
+          "description": "The Frick is what happens when a Gilded Age robber baron has impeccable taste — Henry Clay Frick's former mansion is now one of the most intimate and ravishingly beautiful art experiences in the world, with Vermeers, Rembrandts, and El Grecos displayed in actual gilded rooms rather than sterile white-box galleries. The scale is gloriously manageable, making it the perfect palate cleanser after the Met's overwhelming enormity.\n💡 Tip: Linger in the Garden Court's central atrium — the indoor fountain and live plants create an almost absurdly serene atmosphere that makes you forget you're steps from Fifth Avenue traffic.",
+          "is_meal_stop": false,
+          "meal_type": null,
+          "skipped": false,
+          "estimated_cost_usd": 30.0
+        },
+        {
+          "order": 8,
+          "location": {
+            "name": "Museum of Modern Art (MoMA)",
+            "address": "11 W 53rd St, New York, NY 10019, USA",
+            "coordinates": {
+              "lat": 40.7614327,
+              "lng": -73.97762159999999
+            },
+            "borough": "Manhattan",
+            "category": "museum",
+            "operating_hours": {
+              "monday": {
+                "open_time": "10:30:00",
+                "close_time": "17:30:00",
+                "is_closed": false
+              },
+              "tuesday": {
+                "open_time": "10:30:00",
+                "close_time": "17:30:00",
+                "is_closed": false
+              },
+              "wednesday": {
+                "open_time": "10:30:00",
+                "close_time": "17:30:00",
+                "is_closed": false
+              },
+              "thursday": {
+                "open_time": "10:30:00",
+                "close_time": "17:30:00",
+                "is_closed": false
+              },
+              "friday": {
+                "open_time": "10:30:00",
+                "close_time": "20:00:00",
+                "is_closed": false
+              },
+              "saturday": {
+                "open_time": "10:30:00",
+                "close_time": "19:00:00",
+                "is_closed": false
+              },
+              "sunday": {
+                "open_time": "10:30:00",
+                "close_time": "17:30:00",
+                "is_closed": false
+              }
+            },
+            "rating": 4.7,
+            "description": "Visitors browse one of the world's premier collections of modern and contemporary art, including iconic works by Picasso, Warhol, and Monet across six floors of galleries.",
+            "place_id": "ChIJKxDbe_lYwokRVf__s8CPn-o",
+            "is_outdoor": false,
+            "typical_visit_duration_minutes": 150,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 30.0,
+            "photo_highlight": "Monet's Water Lilies triptych in the second-floor galleries",
+            "wheelchair_accessible": true,
+            "rainy_day_friendly": true,
+            "enrichment_source": "llm_enrichment"
+          },
+          "arrival_time": "20:27",
+          "departure_time": "21:00",
+          "duration_minutes": 33,
+          "transit_to_next": null,
+          "description": "MoMA is where you come to see the art you've seen on a million coffee mugs actually hanging on a wall — Van Gogh's 'Starry Night,' Warhol's Campbell's Soup Cans, and Monet's Water Lilies are all here and still manage to be genuinely breathtaking in person. Your 48-minute evening slot is actually ideal because the late-day crowds thin out and the light in the atrium turns golden and gorgeous.\n💡 Tip: Head straight to the fifth floor first (the permanent collection's heavy hitters) so you hit the masterworks while your energy is fresh, then work your way down through contemporary pieces as you wind down.",
+          "is_meal_stop": false,
+          "meal_type": null,
+          "skipped": false,
+          "estimated_cost_usd": 30.0
+        }
+      ],
+      "total_transit_minutes": 71,
+      "total_visit_minutes": 646,
+      "start_time": "09:00",
+      "end_time": "21:00",
+      "weather": {
+        "condition": "cloudy",
+        "temperature_f": 57.16,
+        "description": "overcast clouds",
+        "icon": "04n",
+        "humidity": 82,
+        "wind_speed_mph": 12.59
+      },
+      "triaged_locations": [
+        {
+          "location": {
+            "name": "The Morgan Library & Museum",
+            "address": "225 Madison Ave, New York, NY 10016, USA",
+            "coordinates": {
+              "lat": 40.7492258,
+              "lng": -73.9813971
+            },
+            "borough": "Manhattan",
+            "category": "museum",
+            "operating_hours": {
+              "monday": {
+                "open_time": "09:00:00",
+                "close_time": "21:00:00",
+                "is_closed": true
+              },
+              "tuesday": {
+                "open_time": "10:30:00",
+                "close_time": "17:00:00",
+                "is_closed": false
+              },
+              "wednesday": {
+                "open_time": "10:30:00",
+                "close_time": "17:00:00",
+                "is_closed": false
+              },
+              "thursday": {
+                "open_time": "10:30:00",
+                "close_time": "20:00:00",
+                "is_closed": false
+              },
+              "friday": {
+                "open_time": "10:30:00",
+                "close_time": "21:00:00",
+                "is_closed": false
+              },
+              "saturday": {
+                "open_time": "10:00:00",
+                "close_time": "18:00:00",
+                "is_closed": false
+              },
+              "sunday": {
+                "open_time": "11:00:00",
+                "close_time": "18:00:00",
+                "is_closed": false
+              }
+            },
+            "rating": 4.7,
+            "description": "Visitors explore J.P. Morgan's personal library of rare manuscripts, illuminated medieval books, and rotating exhibitions housed in a stunning Renzo Piano-expanded Beaux-Arts complex.",
+            "place_id": "ChIJ3453OAdZwokRja92OOKCugM",
+            "is_outdoor": false,
+            "typical_visit_duration_minutes": 120,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 22.0,
+            "photo_highlight": "The East Room (original library) with its three-story floor-to-ceiling bookshelves and ornate painted ceiling",
+            "wheelchair_accessible": true,
+            "rainy_day_friendly": true,
+            "enrichment_source": "llm_enrichment"
+          },
+          "reason": "Closes at 06:00 PM — not enough time for a visit",
+          "criteria": "geographic",
+          "suggested_day": null
+        },
+        {
+          "location": {
+            "name": "Whitney Museum of American Art",
+            "address": "99 Gansevoort St, New York, NY 10014, USA",
+            "coordinates": {
+              "lat": 40.7395877,
+              "lng": -74.0088629
+            },
+            "borough": "Manhattan",
+            "category": "museum",
+            "operating_hours": {
+              "monday": {
+                "open_time": "09:00:00",
+                "close_time": "21:00:00",
+                "is_closed": true
+              },
+              "tuesday": {
+                "open_time": "09:00:00",
+                "close_time": "21:00:00",
+                "is_closed": true
+              },
+              "wednesday": {
+                "open_time": "10:30:00",
+                "close_time": "18:00:00",
+                "is_closed": false
+              },
+              "thursday": {
+                "open_time": "10:30:00",
+                "close_time": "18:00:00",
+                "is_closed": false
+              },
+              "friday": {
+                "open_time": "10:30:00",
+                "close_time": "22:00:00",
+                "is_closed": false
+              },
+              "saturday": {
+                "open_time": "10:30:00",
+                "close_time": "18:00:00",
+                "is_closed": false
+              },
+              "sunday": {
+                "open_time": "10:30:00",
+                "close_time": "18:00:00",
+                "is_closed": false
+              }
+            },
+            "rating": 4.5,
+            "description": "Visitors explore rotating and permanent exhibitions of 20th- and 21st-century American art across eight floors, with panoramic views of the Hudson River and Meatpacking District from outdoor terraces.",
+            "place_id": "ChIJN3MJ6pRYwokRiXg91flSP8Y",
+            "is_outdoor": false,
+            "typical_visit_duration_minutes": 150,
+            "photo_url": null,
+            "estimated_admission_cost_usd": 30.0,
+            "photo_highlight": "8th-floor outdoor terrace overlooking the Hudson River and High Line",
+            "wheelchair_accessible": true,
+            "rainy_day_friendly": true,
+            "enrichment_source": "llm_enrichment"
+          },
+          "reason": "Closes at 06:00 PM — not enough time for a visit",
+          "criteria": "geographic",
+          "suggested_day": null
+        }
+      ],
+      "total_estimated_cost_usd": 228.8,
+      "total_walking_km": 0.95,
+      "accessibility_notes": "",
+      "group_size": 1
+    }
+  ],
+  "metadata": {
+    "total_locations_input": 7,
+    "total_locations_scheduled": 8,
+    "total_locations_triaged": 2,
+    "llm_model_used": "anthropic/claude-sonnet-4.6",
+    "transit_data_source": "google_maps",
+    "generation_time_seconds": 49.63
+  }
+}
