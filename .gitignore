@@ -36,3 +36,5 @@ htmlcov/
 # Persistent LLM response cache (diskcache / SQLite)
 .llm_cache/
 .planner_history.json
+cleanup.py
+cleanup.bat
