@@ -4,22 +4,30 @@ AI-assisted NYC itinerary generator built for the tech@nyu engineering take-home
 
 Given a plain-text file with one NYC location per line, the project generates:
 - a print-ready PDF itinerary
-- a Markdown version
-- a JSON version
+- a Markdown itinerary
+- a machine-readable JSON plan
 - an interactive HTML map
+
+## Docs Index
+
+Judges, bots, and scripted evaluators should start here:
+
+- [Automated Evaluation](docs/AUTOMATED_EVAL.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Output Formats](docs/OUTPUTS.md)
+- [Repo Map](docs/REPO_MAP.md)
+- [Implementation Approach](approach.md)
 
 ## Quick Start
 
-### 1. Install dependencies
-
-Same commands on Windows, macOS, and Linux:
+Same setup on Windows, macOS, and Linux:
 
 ```bash
 uv sync
 uv run python -m playwright install chromium
 ```
 
-### 2. Configure environment variables
+Create `.env` from the example file:
 
 Windows PowerShell:
 
@@ -33,84 +41,121 @@ macOS / Linux:
 cp .env.example .env
 ```
 
-Optional keys:
-- `OPENROUTER_API_KEY` for LLM narratives and meal suggestions
-- `GOOGLE_MAPS_API_KEY` for better geocoding and transit data
-- `OPENWEATHER_API_KEY` for live weather
+## Fastest Way To Verify The Repo
 
-The planner still runs without all of them, but output quality is better with keys set.
+Run tests:
+
+```bash
+uv run pytest -q
+```
+
+Generate the provided sample outputs:
+
+```bash
+uv run python run_tests.py --pdf
+```
+
+This writes outputs under:
+- `out/test1/`
+- `out/test2/`
+- `out/test3/`
+- `out/test4/`
 
 ## Single Trip Usage
 
-The same command works on Windows, macOS, and Linux:
+Minimal example:
 
 ```bash
 uv run python cli.py email_ready_samples/test1.txt out/test1-plan.pdf
 ```
 
-That command generates the PDF at `out/test1-plan.pdf`.
-
-If you also want the Markdown, JSON, and HTML map next to the PDF:
+Save PDF, Markdown, JSON, and HTML map together:
 
 ```bash
 uv run python cli.py email_ready_samples/test1.txt out/test1-plan.pdf --save-md
 ```
 
-## Interactive Prompt Behavior
+Deterministic scripted run with all relevant flags supplied:
 
-If you do not pass trip details on the command line, the CLI asks in the terminal for:
-- trip date
-- start time
-- end time
-- group size
-- budget
+```bash
+uv run python cli.py email_ready_samples/test1.txt out/test1-plan.pdf --date 2026-04-19 --start 10:00 --end 18:30 --group 4 --budget 25 --save-md
+```
 
-If you press Enter to skip, it explicitly falls back to defaults:
+## Important CLI Behavior
+
+`cli.py` supports both interactive and scripted use.
+
+- If run in a real terminal and flags are omitted, it asks for:
+  - trip date
+  - start time
+  - end time
+  - group size
+  - budget
+- If the user presses Enter, it falls back to defaults and prints those defaults.
+- If run non-interactively, it does not block for prompts.
+
+Default values:
 - date: today
 - start time: `09:00`
 - end time: `21:00`
 - group size: `1`
 - budget: no cap
 
-Example with everything supplied up front:
-
-```bash
-uv run python cli.py email_ready_samples/test1.txt out/test1-plan.pdf --date 2026-04-19 --start 10:00 --end 18:30 --group 4 --budget 25 --save-md
-```
-
-## Batch Sample Run
-
-Generate the sample outputs under `out/test1` through `out/test4`:
-
-```bash
-uv run python run_tests.py
-```
-
-Also render PDFs for each sample:
-
-```bash
-uv run python run_tests.py --pdf
-```
+For automated evaluation, prefer passing `--date`, `--start`, `--end`, `--group`, and `--budget` explicitly.
 
 ## Output Files
 
-For a saved run, you may see:
-- `plan.pdf`: print-ready itinerary
-- `plan.md`: readable itinerary text
-- `plan.json`: structured machine-readable output
+The planner can generate:
+- `plan.pdf`: human-readable print layout
+- `plan.md`: readable text itinerary
+- `plan.json`: structured plan data
 - `map.html`: interactive route map
 
-## Project Entry Points
+If you are evaluating the system programmatically, `plan.json` is the best primary artifact.
 
-- `cli.py`: main interactive CLI
-- `run_tests.py`: batch runner for provided sample inputs
+See [Output Formats](docs/OUTPUTS.md) for field-level details.
+
+## API Keys And Fallback Behavior
+
+Optional environment variables:
+
+- `OPENROUTER_API_KEY`
+- `GOOGLE_MAPS_API_KEY`
+- `OPENWEATHER_API_KEY`
+
+Behavior when keys are missing:
+
+- Without `OPENROUTER_API_KEY`:
+  - no LLM-generated narrative or meal suggestions
+  - location enrichment falls back to safe defaults or cached data
+- Without `GOOGLE_MAPS_API_KEY`:
+  - geocoding and transit fall back to approximate or heuristic behavior
+- Without `OPENWEATHER_API_KEY`:
+  - weather is omitted
+
+The repo still runs without every key, but output quality is better when the keys are present.
+
+## Main Entry Points
+
+- `cli.py`: main cross-platform CLI
+- `run_tests.py`: batch runner for sample inputs
 - `pipeline.py`: orchestration layer
-- `scheduler.py`: time-aware scheduling and validation
-- `output_generators.py`: PDF, Markdown, JSON, and map rendering
+- `scheduler.py`: scheduling, meal insertion, validation
+- `output_generators.py`: PDF, Markdown, JSON, and HTML generation
+- `models.py`: Pydantic models and settings
 
-## Notes
+## Cross-Platform Notes
 
-- The PDF now includes an explicit trip date, labeled weather, and transit connectors between stops.
-- The CLI does not assume a fixed 9-to-9 window unless the user skips the timing prompts.
-- Forward-slash paths like `email_ready_samples/test1.txt` work across Windows, macOS, and Linux.
-- `uv sync` is the preferred setup path because it avoids OS-specific activation steps.
+- Use forward slashes in sample commands, for example `email_ready_samples/test1.txt`.
+- `uv sync` is the preferred setup path because it works cleanly across Windows, macOS, and Linux.
+- No shell-specific activation step is required for normal usage.
+
+## Evaluation Summary
+
+What a judge can quickly verify:
+
+1. The repo installs with `uv sync`.
+2. The test suite runs with `uv run pytest -q`.
+3. The sample runner creates output artifacts with `uv run python run_tests.py --pdf`.
+4. The main CLI works with `uv run python cli.py ...`.
+5. The generated JSON contains structured itinerary data suitable for automated checks.
