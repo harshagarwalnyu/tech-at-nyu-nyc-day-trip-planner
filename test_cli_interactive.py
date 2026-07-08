@@ -4,10 +4,9 @@ Simple test script to verify the interactive CLI prompts work correctly.
 This tests the ask_interactive_questions() function logic.
 """
 
-from typing import Optional
 
 
-def ask_interactive_questions() -> tuple[Optional[float], Optional[int]]:
+def ask_interactive_questions() -> tuple[float | None, int | None]:
     """
     Ask user for clarifying questions at the start of the CLI.
     Returns (budget, group_size) where None means use defaults.

@@ -35,7 +35,6 @@ from models import (
 )
 from scheduler import Scheduler, _hours_for_weekday
 
-
 SATURDAY = date(2026, 4, 18)  # Saturday — used for Frick regression
 FRIDAY = date(2026, 4, 17)    # Friday — Frick extended hours (till 21:00)
 
@@ -366,7 +365,8 @@ def test_insert_meals_is_idempotent():
 
 # Hypothesis is optional — fall back to a plain parametrize if it's not installed.
 try:
-    from hypothesis import given, settings as hyp_settings
+    from hypothesis import given
+    from hypothesis import settings as hyp_settings
     from hypothesis import strategies as st
     HAS_HYPOTHESIS = True
 except ImportError:

@@ -22,7 +22,7 @@ import hashlib
 import json
 import logging
 import os
-from typing import Any, Literal, Optional, Type, TypeVar
+from typing import Any, Literal, TypeVar
 
 import diskcache
 import instructor
@@ -137,7 +137,7 @@ class LLMService:
     """Handles all LLM interactions via OpenRouter + instructor."""
 
     def __init__(self) -> None:
-        self._client: Optional[Any] = None  # instructor-wrapped AsyncOpenAI
+        self._client: Any | None = None  # instructor-wrapped AsyncOpenAI
 
     def _get_client(self) -> Any:
         if self._client is None:
@@ -156,10 +156,10 @@ class LLMService:
     async def _structured(
         self,
         messages: list[dict],
-        response_model: Type[T],
-        model: Optional[str] = None,
+        response_model: type[T],
+        model: str | None = None,
         max_retries: int = 2,
-    ) -> Optional[T]:
+    ) -> T | None:
         """Call the LLM and return a validated Pydantic model (or None on total failure)."""
         if not settings.has_llm:
             logger.warning("No OpenRouter API key — returning None for LLM call")

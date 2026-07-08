@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import itertools
 import logging
-from typing import Optional
 
 from models import TransitMatrix
 
@@ -24,9 +23,9 @@ class RouteOptimizer:
     def optimize(
         self,
         transit_matrix: TransitMatrix,
-        time_windows: Optional[list[tuple[int, int]]] = None,
-        start_index: Optional[int] = None,
-        max_locations: Optional[int] = None,
+        time_windows: list[tuple[int, int]] | None = None,
+        start_index: int | None = None,
+        max_locations: int | None = None,
         must_include_names: list[str] | None = None,
         all_location_names: list[str] | None = None,
     ) -> list[int]:
@@ -79,7 +78,7 @@ class RouteOptimizer:
     def _brute_force(
         self,
         duration_matrix: list[list[int]],
-        start_index: Optional[int] = None,
+        start_index: int | None = None,
     ) -> list[int]:
         """Exhaustive permutation search. O(n!) — safe for n ≤ 8."""
         n = len(duration_matrix)
@@ -114,7 +113,7 @@ class RouteOptimizer:
         duration_matrix: list[list[int]],
         n: int,
         max_locations: int,
-        start_index: Optional[int] = None,
+        start_index: int | None = None,
         must_indices: list[int] | None = None,
     ) -> list[int]:
         """Pick the tightest geographic cluster when too many locations are requested.

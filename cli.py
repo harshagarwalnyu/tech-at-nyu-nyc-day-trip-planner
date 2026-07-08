@@ -14,7 +14,6 @@ import sys
 from dataclasses import dataclass
 from datetime import date, datetime
 from pathlib import Path
-from typing import Optional
 
 import typer
 from rich.console import Console
@@ -42,7 +41,7 @@ class InteractiveAnswers:
     trip_date: date
     start_time: str
     end_time: str
-    budget: Optional[float]
+    budget: float | None
     group_size: int
 
 
@@ -56,11 +55,11 @@ def _valid_time(value: str) -> bool:
 
 def ask_interactive_questions(
     *,
-    trip_date: Optional[date],
-    start_time: Optional[str],
-    end_time: Optional[str],
-    budget: Optional[float],
-    group_size: Optional[int],
+    trip_date: date | None,
+    start_time: str | None,
+    end_time: str | None,
+    budget: float | None,
+    group_size: int | None,
 ) -> InteractiveAnswers:
     """
     Ask for missing trip details in the terminal.
@@ -203,12 +202,12 @@ def main(
     output_pdf: Path = typer.Argument(
         ..., help="Where to save the PDF (e.g. out/plan.pdf)."
     ),
-    start: Optional[str] = typer.Option(
+    start: str | None = typer.Option(
         None,
         "--start",
         help="Day start time (HH:MM). If omitted, the terminal prompt asks first.",
     ),
-    end: Optional[str] = typer.Option(
+    end: str | None = typer.Option(
         None,
         "--end",
         help="Day end time (HH:MM). If omitted, the terminal prompt asks first.",
@@ -218,12 +217,12 @@ def main(
         "--pace",
         help="Visit pace: relaxed (+40%% time) | moderate | fast (-30%% time).",
     ),
-    date_str: Optional[str] = typer.Option(
+    date_str: str | None = typer.Option(
         None,
         "--date",
         help="Trip date (YYYY-MM-DD). If omitted, the terminal prompt asks first.",
     ),
-    group: Optional[int] = typer.Option(
+    group: int | None = typer.Option(
         None, "--group", "-g", help="Number of people in the group."
     ),
     club: str = typer.Option(
@@ -234,12 +233,12 @@ def main(
     accessibility: bool = typer.Option(
         False, "--accessibility", help="Surface wheelchair accessibility info per stop."
     ),
-    budget: Optional[float] = typer.Option(
+    budget: float | None = typer.Option(
         None,
         "--budget",
         help="Per-person admission budget in USD. Expensive stops are triaged to fit.",
     ),
-    must_see: Optional[str] = typer.Option(
+    must_see: str | None = typer.Option(
         None,
         "--must-see",
         help='Comma-separated locations that are never triaged (e.g. "MoMA,Central Park").',
@@ -250,12 +249,12 @@ def main(
         "--meal-budget",
         help="Meal price range: $ | $$ | $$$ | $$$$",
     ),
-    cuisine: Optional[str] = typer.Option(
+    cuisine: str | None = typer.Option(
         None,
         "--cuisine",
         help='Comma-separated cuisine preferences (e.g. "Japanese,Italian").',
     ),
-    dietary: Optional[str] = typer.Option(
+    dietary: str | None = typer.Option(
         None,
         "--dietary",
         help='Comma-separated dietary restrictions (e.g. "vegan,halal,gluten-free").',
@@ -269,12 +268,12 @@ def main(
     multi_day: bool = typer.Option(
         False, "--multi-day", help="Let LLM split a large location list across multiple days."
     ),
-    interests: Optional[str] = typer.Option(
+    interests: str | None = typer.Option(
         None,
         "--interests",
         help='Comma-separated interests for triage bias (e.g. "photography,street food").',
     ),
-    from_location: Optional[str] = typer.Option(
+    from_location: str | None = typer.Option(
         None, "--from", help='Starting location (e.g. "NYU Tandon, Brooklyn").'
     ),
     also_save_md: bool = typer.Option(
@@ -298,7 +297,7 @@ def main(
 
     output_pdf.parent.mkdir(parents=True, exist_ok=True)
 
-    trip_date: Optional[date] = None
+    trip_date: date | None = None
     if date_str:
         try:
             trip_date = date.fromisoformat(date_str)

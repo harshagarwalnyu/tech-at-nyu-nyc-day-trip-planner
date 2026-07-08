@@ -5,14 +5,14 @@ Uses pydantic for type safety and pydantic-settings for .env config.
 
 from __future__ import annotations
 
-from datetime import date as date_cls, time
+from datetime import date as date_cls
+from datetime import time
 from enum import Enum
 from pathlib import Path
-from typing import Literal, Optional
+from typing import Literal
 
 from pydantic import BaseModel, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
-
 
 # ─── Configuration ────────────────────────────────────────────────────────────
 
@@ -121,20 +121,20 @@ class OperatingHours(BaseModel):
 class Location(BaseModel):
     name: str
     address: str = ""
-    coordinates: Optional[Coordinates] = None
-    borough: Optional[Borough] = None
-    category: Optional[LocationCategory] = None
-    operating_hours: Optional[dict[str, OperatingHours]] = None
-    rating: Optional[float] = Field(None, ge=0, le=5)
+    coordinates: Coordinates | None = None
+    borough: Borough | None = None
+    category: LocationCategory | None = None
+    operating_hours: dict[str, OperatingHours] | None = None
+    rating: float | None = Field(None, ge=0, le=5)
     description: str = ""
-    place_id: Optional[str] = None
+    place_id: str | None = None
     is_outdoor: bool = False
     typical_visit_duration_minutes: int = 60
-    photo_url: Optional[str] = None
+    photo_url: str | None = None
     # Cost + photo + accessibility enrichment (filled by LLM or Places API)
     estimated_admission_cost_usd: float = 0.0
     photo_highlight: str = ""
-    wheelchair_accessible: Optional[bool] = None
+    wheelchair_accessible: bool | None = None
     rainy_day_friendly: bool = False
     enrichment_source: str = "default"
     # Energy curve scheduling: high=morning, medium=midday, low=afternoon/evening
@@ -156,7 +156,7 @@ class TransitLeg(BaseModel):
 
 class TransitMatrix(BaseModel):
     locations: list[str]
-    matrix: list[list[Optional[TransitLeg]]]
+    matrix: list[list[TransitLeg | None]]
 
 
 # ─── Schedule Models ─────────────────────────────────────────────────────────
@@ -167,10 +167,10 @@ class ScheduleStop(BaseModel):
     arrival_time: str
     departure_time: str
     duration_minutes: int
-    transit_to_next: Optional[TransitLeg] = None
+    transit_to_next: TransitLeg | None = None
     description: str = ""
     is_meal_stop: bool = False
-    meal_type: Optional[str] = None
+    meal_type: str | None = None
     skipped: bool = False
     estimated_cost_usd: float = 0.0
 
@@ -178,19 +178,19 @@ class TriagedLocation(BaseModel):
     location: Location
     reason: str
     criteria: TriageCriteria
-    suggested_day: Optional[int] = None
+    suggested_day: int | None = None
 
 class WeatherInfo(BaseModel):
     condition: WeatherCondition
     temperature_f: float
     description: str = ""
     icon: str = ""
-    humidity: Optional[int] = None
-    wind_speed_mph: Optional[float] = None
+    humidity: int | None = None
+    wind_speed_mph: float | None = None
 
 class DayPlan(BaseModel):
     day_number: int = 1
-    date: Optional[date_cls] = None
+    date: date_cls | None = None
     title: str = ""
     summary: str = ""
     stops: list[ScheduleStop] = Field(default_factory=list)
@@ -198,7 +198,7 @@ class DayPlan(BaseModel):
     total_visit_minutes: int = 0
     start_time: str = "09:00"
     end_time: str = "21:00"
-    weather: Optional[WeatherInfo] = None
+    weather: WeatherInfo | None = None
     triaged_locations: list[TriagedLocation] = Field(default_factory=list)
     # Aggregates
     total_estimated_cost_usd: float = 0.0
@@ -220,18 +220,18 @@ class MealPreferences(BaseModel):
     dinner: bool = False
     cuisine_preferences: list[str] = Field(default_factory=list)
     dietary_restrictions: list[str] = Field(default_factory=list)
-    budget: Optional[str] = None
+    budget: str | None = None
 
 class UserPreferences(BaseModel):
     start_time: str = "09:00"
     end_time: str = "21:00"
     pace: Pace = Pace.MODERATE
-    starting_location: Optional[str] = None
-    starting_coordinates: Optional[Coordinates] = None
+    starting_location: str | None = None
+    starting_coordinates: Coordinates | None = None
     interests: list[str] = Field(default_factory=list)
     transit_thresholds: TransitThresholds = Field(default_factory=TransitThresholds)
     meal_preferences: MealPreferences = Field(default_factory=MealPreferences)
-    trip_date: Optional[date_cls] = None
+    trip_date: date_cls | None = None
     multi_day: bool = False
     num_days: int = 1
     group_size: int = 1
@@ -239,7 +239,7 @@ class UserPreferences(BaseModel):
     accessibility_needs: bool = False
     # Budget cap: per-person admission+transit budget. Expensive locations are
     # triaged with a "over budget" reason until the total fits.
-    budget_per_person_usd: Optional[float] = None
+    budget_per_person_usd: float | None = None
     # Must-see: these location names are never triaged regardless of time/budget.
     must_see_locations: list[str] = Field(default_factory=list)
     # Club name surfaces in the narrative prompt and PDF header.

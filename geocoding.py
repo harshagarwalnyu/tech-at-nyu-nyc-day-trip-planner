@@ -7,7 +7,6 @@ know 20 specific places and silently breaking on the 21st.
 from __future__ import annotations
 
 import logging
-from typing import Optional
 
 import httpx
 
@@ -26,7 +25,7 @@ class GeocodingService:
     """Resolves location names to coordinates and addresses via Google Maps."""
 
     def __init__(self) -> None:
-        self._client: Optional[httpx.AsyncClient] = None
+        self._client: httpx.AsyncClient | None = None
         self._cache: dict[str, dict] = {}
 
     async def _get_client(self) -> httpx.AsyncClient:
@@ -66,7 +65,7 @@ class GeocodingService:
         self._cache[cache_key] = result
         return result
 
-    async def _geocode_google(self, location_name: str) -> Optional[dict]:
+    async def _geocode_google(self, location_name: str) -> dict | None:
         client = await self._get_client()
         params = {
             "address": f"{location_name}, New York City, NY",

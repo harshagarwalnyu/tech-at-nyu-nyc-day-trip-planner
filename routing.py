@@ -7,7 +7,6 @@ from __future__ import annotations
 import asyncio
 import logging
 import math
-from typing import Optional
 
 import httpx
 
@@ -41,7 +40,7 @@ class RoutingService:
     """Calculates transit times and distances between locations."""
 
     def __init__(self) -> None:
-        self._client: Optional[httpx.AsyncClient] = None
+        self._client: httpx.AsyncClient | None = None
 
     async def _get_client(self) -> httpx.AsyncClient:
         if self._client is None or self._client.is_closed:
@@ -104,7 +103,7 @@ class RoutingService:
         destination: Coordinates,
         origin_name: str,
         dest_name: str,
-    ) -> Optional[TransitLeg]:
+    ) -> TransitLeg | None:
         client = await self._get_client()
         headers = {
             "X-Goog-Api-Key": settings.google_maps_api_key,
@@ -176,7 +175,7 @@ class RoutingService:
         """Build a complete transit-time matrix between all locations."""
         n = len(locations)
         names = [loc["name"] for loc in locations]
-        matrix: list[list[Optional[TransitLeg]]] = [[None] * n for _ in range(n)]
+        matrix: list[list[TransitLeg | None]] = [[None] * n for _ in range(n)]
 
         # Bounded concurrency keeps us under Google Maps QPS when a key is set.
         sem = asyncio.Semaphore(10)

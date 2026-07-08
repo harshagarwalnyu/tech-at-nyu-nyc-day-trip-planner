@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import logging
 from datetime import datetime, time, timedelta
-from typing import Optional
 
 from models import (
     DayPlan,
@@ -54,7 +53,7 @@ def _resolve_weekday(preferences: UserPreferences) -> str:
     return datetime.now().strftime("%A").lower()
 
 
-def _hours_for_weekday(location: Location, weekday: str) -> Optional[OperatingHours]:
+def _hours_for_weekday(location: Location, weekday: str) -> OperatingHours | None:
     """Return operating hours for a given weekday, falling back to 'default'."""
     if not location.operating_hours:
         return None
@@ -93,7 +92,7 @@ class Scheduler:
             hours = _hours_for_weekday(location, weekday)
             visit_duration = round(location.typical_visit_duration_minutes * pace_mult)
 
-            transit_leg: Optional[TransitLeg] = None
+            transit_leg: TransitLeg | None = None
             if stops:
                 prev_loc_index = route_order[idx - 1]
                 prev_name = locations[prev_loc_index].name
@@ -310,8 +309,8 @@ class Scheduler:
     def validate_and_fix_schedule(
         self,
         day_plan: DayPlan,
-        preferences: Optional[UserPreferences] = None,
-        end_time: Optional[str] = None,
+        preferences: UserPreferences | None = None,
+        end_time: str | None = None,
     ) -> DayPlan:
         """Final pass: guarantees no overlaps, no stop past close_time, no stop past end_time.
 

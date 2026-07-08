@@ -10,7 +10,6 @@ from __future__ import annotations
 import json
 import logging
 from datetime import date, datetime
-from typing import Optional
 
 from models import PROJECT_ROOT
 
@@ -43,14 +42,14 @@ def check_repeats(location_names: list[str]) -> list[str]:
     return [name for name in location_names if name.lower().strip() in data]
 
 
-def get_last_visited(location_name: str) -> Optional[str]:
+def get_last_visited(location_name: str) -> str | None:
     """Return the ISO date string when this location was last planned, or None."""
     data = _load()
     entry = data.get(location_name.lower().strip())
     return entry.get("last_planned") if isinstance(entry, dict) else None
 
 
-def record_visit(location_names: list[str], trip_date: Optional[date] = None) -> None:
+def record_visit(location_names: list[str], trip_date: date | None = None) -> None:
     """Mark these locations as planned for the given date (defaults to today)."""
     data = _load()
     today = (trip_date or datetime.now().date()).isoformat()

@@ -26,3 +26,22 @@ dependencies = [
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+# This project is a flat-layout CLI, not an installable library package;
+# point hatchling at the entry-point module so `uv sync` can build it.
+include = ["*.py"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+# E501: line length handled by formatter, not worth blocking on.
+# B008: typer's Argument()/Option() defaults are the documented pattern, not a real bug.
+# UP042/B905/B904: behavior-adjacent; left for a follow-up PR, not a mechanical lint fix.
+ignore = ["E501", "B008", "UP042", "B905", "B904"]
+
+[tool.pytest.ini_options]
+cache_dir = "/tmp/pytest_cache"
