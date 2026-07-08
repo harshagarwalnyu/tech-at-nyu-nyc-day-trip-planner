@@ -8,6 +8,15 @@ Given a plain-text file with one NYC location per line, the project generates:
 - a machine-readable JSON plan
 - an interactive HTML map
 
+## Tech Stack
+
+- **Python 3.12+**, [Typer](https://typer.tiangolo.com/) CLI, [Rich](https://github.com/Textualize/rich) terminal output
+- [Pydantic v2](https://docs.pydantic.dev/) models and settings
+- [Instructor](https://github.com/instructor-ai/instructor) + [OpenAI SDK](https://github.com/openai/openai-python) (pointed at [OpenRouter](https://openrouter.ai/)) for LLM-assisted itinerary narrative and triage
+- [Google Maps](https://developers.google.com/maps) for geocoding/transit, [OpenWeather](https://openweathermap.org/api) for weather
+- [Folium](https://python-visualization.github.io/folium/) for the interactive map, [Jinja2](https://jinja.palletsprojects.com/) + [Playwright](https://playwright.dev/python/) for PDF rendering
+- [uv](https://docs.astral.sh/uv/) for dependency management, [pytest](https://docs.pytest.org/) + [Hypothesis](https://hypothesis.readthedocs.io/) for testing, [ruff](https://docs.astral.sh/ruff/) for linting
+
 ## Docs Index
 
 Judges, bots, and scripted evaluators should start here:
@@ -144,6 +153,17 @@ The repo still runs without every key, but output quality is better when the key
 - `output_generators.py`: PDF, Markdown, JSON, and HTML generation
 - `models.py`: Pydantic models and settings
 
+## Development
+
+Lint with ruff:
+
+```bash
+uv run ruff check .
+```
+
+CI runs `ruff check .` and `pytest -q` on every push and pull request (see
+`.github/workflows/ci.yml`).
+
 ## Cross-Platform Notes
 
 - Use forward slashes in sample commands, for example `email_ready_samples/test1.txt`.
@@ -159,3 +179,7 @@ What a judge can quickly verify:
 3. The sample runner creates output artifacts with `uv run python run_tests.py --pdf`.
 4. The main CLI works with `uv run python cli.py ...`.
 5. The generated JSON contains structured itinerary data suitable for automated checks.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

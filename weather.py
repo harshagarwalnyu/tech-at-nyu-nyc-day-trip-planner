@@ -5,7 +5,6 @@ no-op fallback when the key is not set.
 from __future__ import annotations
 
 import logging
-from typing import Optional
 
 import httpx
 
@@ -21,15 +20,15 @@ class WeatherService:
     """Fetches weather data for NYC."""
 
     def __init__(self) -> None:
-        self._client: Optional[httpx.AsyncClient] = None
-        self._cache: Optional[WeatherInfo] = None
+        self._client: httpx.AsyncClient | None = None
+        self._cache: WeatherInfo | None = None
 
     async def _get_client(self) -> httpx.AsyncClient:
         if self._client is None or self._client.is_closed:
             self._client = httpx.AsyncClient(timeout=10.0)
         return self._client
 
-    async def get_current_weather(self) -> Optional[WeatherInfo]:
+    async def get_current_weather(self) -> WeatherInfo | None:
         if self._cache:
             return self._cache
         if not settings.has_weather:

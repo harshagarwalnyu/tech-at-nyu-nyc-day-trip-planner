@@ -15,7 +15,6 @@ from __future__ import annotations
 
 import logging
 from datetime import time
-from typing import Optional
 
 import httpx
 
@@ -29,7 +28,7 @@ class PlacesService:
     """Retrieves operating hours, ratings, and metadata for ANY location."""
 
     def __init__(self) -> None:
-        self._client: Optional[httpx.AsyncClient] = None
+        self._client: httpx.AsyncClient | None = None
         self._cache: dict[str, dict] = {}
 
     async def _get_client(self) -> httpx.AsyncClient:
@@ -47,7 +46,7 @@ class PlacesService:
     async def get_place_details(
         self,
         location_name: str,
-        place_id: Optional[str] = None,
+        place_id: str | None = None,
         address: str = "",
     ) -> dict:
         cache_key = location_name.lower().strip()
@@ -78,7 +77,7 @@ class PlacesService:
         self._cache[cache_key] = result
         return result
 
-    async def _llm_enrich_single(self, location_name: str, address: str) -> Optional[dict]:
+    async def _llm_enrich_single(self, location_name: str, address: str) -> dict | None:
         enriched_list = await llm_service.enrich_locations(
             [{"name": location_name, "address": address}]
         )
@@ -86,7 +85,7 @@ class PlacesService:
             return None
         return _llm_to_places(enriched_list[0])
 
-    async def _fetch_google_places(self, place_id: str) -> Optional[dict]:
+    async def _fetch_google_places(self, place_id: str) -> dict | None:
         client = await self._get_client()
         headers = {
             "X-Goog-Api-Key": settings.google_maps_api_key,
