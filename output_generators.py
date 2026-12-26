@@ -9,6 +9,7 @@ Produces:
 """
 from __future__ import annotations
 
+from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
@@ -203,6 +204,7 @@ def _popup_html(stop, transit_mode: str, transit_time: int) -> str:
     description = stop.description or ""
     if len(description) > 120:
         description = description[:120] + "..."
+    description = escape(description)
     transit_block = (
         f'<div class="popup-transit">Travel to next stop: {transit_mode.upper()} · {transit_time} min</div>'
         if transit_mode
@@ -211,10 +213,10 @@ def _popup_html(stop, transit_mode: str, transit_time: int) -> str:
     return (
         '<div class="stop-popup">'
         f'<div><span class="popup-order">{stop.order}</span>'
-        f'<span class="popup-name">{loc.name}</span></div>'
+        f'<span class="popup-name">{escape(loc.name)}</span></div>'
         f'<div class="popup-time">{stop.arrival_time} - {stop.departure_time} '
         f'({stop.duration_minutes} min)</div>'
-        f'<div class="popup-address">{loc.address}</div>'
+        f'<div class="popup-address">{escape(loc.address)}</div>'
         f'<div class="popup-desc">{description}</div>'
         f"{transit_block}</div>"
     )
@@ -226,7 +228,7 @@ def generate_html_map(plan: PlanResponse) -> str:
     non_meal_count = _non_meal_stop_count(day)
     stops_with_coords = [stop for stop in day.stops if stop.location.coordinates]
     if not stops_with_coords:
-        return f"<html><body><p>No mappable stops in {title}.</p></body></html>"
+        return f"<html><body><p>No mappable stops in {escape(title)}.</p></body></html>"
 
     route_map = folium.Map(
         location=[40.7128, -74.0060],
@@ -274,7 +276,7 @@ def generate_html_map(plan: PlanResponse) -> str:
 
     header_html = (
         '<div class="nyc-header">'
-        f"<h1>{title}</h1>"
+        f"<h1>{escape(title)}</h1>"
         f'<div class="subtitle">Interactive route map · {non_meal_count} stops</div>'
         "</div>"
     )
@@ -303,7 +305,7 @@ def save_outputs(plan: PlanResponse, output_dir: Path) -> None:
 
 def render_pdf_html(plan: PlanResponse) -> str:
     """Render the PDF template to HTML so it can be tested without Playwright."""
-    env = Environment(loader=FileSystemLoader(str(PROJECT_ROOT)))
+    env = Environment(loader=FileSystemLoader(str(PROJECT_ROOT)), autoescape=True)
     template = env.get_template("pdf_template.html")
     day = plan.days[0]
     return template.render(

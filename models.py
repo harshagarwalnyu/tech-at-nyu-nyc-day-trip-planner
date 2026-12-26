@@ -240,7 +240,7 @@ class UserPreferences(BaseModel):
     # Budget cap: per-person admission+transit budget. Expensive locations are
     # triaged with a "over budget" reason until the total fits.
     budget_per_person_usd: float | None = None
-    # Must-see: these location names are never triaged regardless of time/budget.
+    # Must-see: kept despite the budget cap and daily stop limit (hours/end time still apply).
     must_see_locations: list[str] = Field(default_factory=list)
     # Club name surfaces in the narrative prompt and PDF header.
     club_name: str = ""

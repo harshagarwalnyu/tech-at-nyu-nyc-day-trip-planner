@@ -241,7 +241,7 @@ def main(
     must_see: str | None = typer.Option(
         None,
         "--must-see",
-        help='Comma-separated locations that are never triaged (e.g. "MoMA,Central Park").',
+        help='Comma-separated locations kept despite the budget and stop limits (e.g. "MoMA,Central Park").',
     ),
     no_meals: bool = typer.Option(False, "--no-meals", help="Skip meal suggestions."),
     meal_budget: str = typer.Option(

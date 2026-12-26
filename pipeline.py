@@ -178,21 +178,8 @@ async def run_pipeline(request: PlanRequest) -> PlanResponse:
                 f"  Accessibility flag set; these may have limitations: {', '.join(inaccessible)}"
             )
 
-    # ─── Step 3: Starting location ───────────────────────────────────────
-    if preferences.starting_location:
-        logger.info(f"Step 3: Adding starting location: {preferences.starting_location}")
-        start_geo = await geocoding_service.geocode(preferences.starting_location)
-        start_loc = Location(
-            name=preferences.starting_location,
-            address=start_geo.get("address", ""),
-            coordinates=Coordinates(lat=start_geo["lat"], lng=start_geo["lng"]),
-            borough=start_geo.get("borough"),
-            typical_visit_duration_minutes=0,
-        )
-        resolved_locations.insert(0, start_loc)
-
-    # ─── Step 4: Weather ────────────────────────────────────────────────
-    logger.info("Step 4: Checking weather...")
+    # ─── Step 3: Weather ────────────────────────────────────────────────
+    logger.info("Step 3: Checking weather...")
     weather = await weather_service.get_current_weather()
     if weather:
         logger.info(f"  Weather: {weather_service.get_weather_recommendation(weather)}")
@@ -203,6 +190,19 @@ async def run_pipeline(request: PlanRequest) -> PlanResponse:
                     location.is_outdoor,
                 )
             )
+
+    # ─── Step 4: Starting location ───────────────────────────────────────
+    if preferences.starting_location:
+        logger.info(f"Step 4: Adding starting location: {preferences.starting_location}")
+        start_geo = await geocoding_service.geocode(preferences.starting_location)
+        start_loc = Location(
+            name=preferences.starting_location,
+            address=start_geo.get("address", ""),
+            coordinates=Coordinates(lat=start_geo["lat"], lng=start_geo["lng"]),
+            borough=start_geo.get("borough"),
+            typical_visit_duration_minutes=0,
+        )
+        resolved_locations.insert(0, start_loc)
 
     # ─── Step 5: Multi-day or single-day ────────────────────────────────
     max_per_day = settings.max_locations_per_day
@@ -245,6 +245,23 @@ async def run_pipeline(request: PlanRequest) -> PlanResponse:
                 day_number=1,
                 must_see=preferences.must_see_locations,
             )
+        ]
+
+    else:
+        planned = {
+            name
+            for plan in multi_day_plans
+            for name in [s.location.name for s in plan.stops]
+            + [t.location.name for t in plan.triaged_locations]
+        }
+        multi_day_plans[-1].triaged_locations += [
+            TriagedLocation(
+                location=loc,
+                reason="Not assigned to any day",
+                criteria=TriageCriteria.LLM_REASONING,
+            )
+            for loc in resolved_locations
+            if loc.name not in planned and loc.name != preferences.starting_location
         ]
 
     # Inject budget-triaged locations into every day's triaged list.
@@ -316,7 +333,7 @@ async def run_pipeline(request: PlanRequest) -> PlanResponse:
 
         # ─── Validation: each stop is re-checked against its own close_time ─
         day_plan = scheduler.validate_and_fix_schedule(
-            day_plan, preferences=preferences
+            day_plan, preferences=preferences.model_copy(update={"trip_date": day_plan.date})
         )
 
         _aggregate_costs_and_walking(day_plan, preferences)
@@ -369,14 +386,25 @@ async def _build_single_day(
         must_include_names=must_see or [],
         all_location_names=[loc.name for loc in locations],
     )
+    day_date = _resolve_day_date(preferences, day_number)
     day_plan = scheduler.schedule(
         locations=locations,
         route_order=route_order,
         transit_matrix=transit_matrix,
-        preferences=preferences,
+        preferences=preferences.model_copy(update={"trip_date": day_date}),
     )
+    routed = set(route_order)
+    day_plan.triaged_locations += [
+        TriagedLocation(
+            location=loc,
+            reason=f"Over the {max_locs}-stop limit for one day",
+            criteria=TriageCriteria.GEOGRAPHIC,
+        )
+        for i, loc in enumerate(locations)
+        if i not in routed
+    ]
     day_plan.day_number = day_number
-    day_plan.date = _resolve_day_date(preferences, day_number)
+    day_plan.date = day_date
     return day_plan
 
 
