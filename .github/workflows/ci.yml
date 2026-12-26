@@ -26,5 +26,12 @@ jobs:
       - name: Ruff lint
         run: uv run ruff check .
 
-      - name: Run tests
-        run: uv run pytest -q
+      # Coverage is reported, not gated. The number has never been
+      # measured here; a threshold picked before the first measurement
+      # is a guess that turns the badge red for no reason. Read it from
+      # a few runs, then set a floor in a follow-up.
+      - name: Run tests with coverage
+        run: >-
+          uv run --with pytest-cov pytest -q
+          --cov=. --cov-report=term-missing
+          --cov-report=xml
