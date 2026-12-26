@@ -113,6 +113,10 @@ class PlacesService:
                         close_time=time(period["close"].get("hour", 17),
                                         period["close"].get("minute", 0)),
                     )
+            # Google lists only open days, so an absent weekday is a closed one.
+            if hours:
+                for day_name in day_names:
+                    hours.setdefault(day_name, OperatingHours(is_closed=True))
 
         types = data.get("types", [])
         category = _classify_place_type(types)
@@ -197,7 +201,7 @@ def _parse_llm_hours(hours_dict: dict) -> dict[str, OperatingHours]:
         if not isinstance(spec, str):
             continue
         spec_lower = spec.strip().lower()
-        if spec_lower in ("closed", "", "unknown"):
+        if spec_lower == "closed":
             parsed[day] = OperatingHours(is_closed=True)
             continue
         try:

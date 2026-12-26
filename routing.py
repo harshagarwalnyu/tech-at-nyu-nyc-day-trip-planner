@@ -86,7 +86,7 @@ class RoutingService:
         if settings.has_google_maps:
             try:
                 result = await self._google_routes(
-                    origin_coords, dest_coords, origin_name, dest_name
+                    origin_coords, dest_coords, origin_name, dest_name, thresholds
                 )
                 if result:
                     return result
@@ -103,6 +103,7 @@ class RoutingService:
         destination: Coordinates,
         origin_name: str,
         dest_name: str,
+        thresholds: TransitThresholds | None = None,
     ) -> TransitLeg | None:
         client = await self._get_client()
         headers = {
@@ -131,7 +132,7 @@ class RoutingService:
         duration_minutes = max(1, round(duration_seconds / 60))
         distance_km = route.get("distanceMeters", 0) / 1000
         distance_miles = distance_km * 0.621371
-        mode = self.select_transit_mode(distance_miles)
+        mode = self.select_transit_mode(distance_miles, thresholds)
 
         return TransitLeg(
             origin=origin_name,

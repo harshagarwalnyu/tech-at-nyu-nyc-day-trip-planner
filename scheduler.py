@@ -87,15 +87,16 @@ class Scheduler:
         total_visit = 0
         order_counter = 1
 
-        for idx, loc_index in enumerate(route_order):
+        prev_name = ""
+
+        for loc_index in route_order:
             location = locations[loc_index]
             hours = _hours_for_weekday(location, weekday)
             visit_duration = round(location.typical_visit_duration_minutes * pace_mult)
 
             transit_leg: TransitLeg | None = None
+            arrival = current_time
             if stops:
-                prev_loc_index = route_order[idx - 1]
-                prev_name = locations[prev_loc_index].name
                 i = (
                     transit_matrix.locations.index(prev_name)
                     if prev_name in transit_matrix.locations
@@ -108,8 +109,7 @@ class Scheduler:
                 )
                 if i >= 0 and j >= 0 and transit_matrix.matrix[i][j]:
                     transit_leg = transit_matrix.matrix[i][j]
-                    current_time += timedelta(minutes=transit_leg.duration_minutes)
-                    total_transit += transit_leg.duration_minutes
+                    arrival += timedelta(minutes=transit_leg.duration_minutes)
 
             if hours and hours.is_closed:
                 triaged.append(
@@ -122,11 +122,11 @@ class Scheduler:
                 continue
 
             if hours and not hours.is_closed:
-                open_dt = datetime.combine(current_time.date(), hours.open_time)
-                if current_time < open_dt:
-                    wait_minutes = int((open_dt - current_time).total_seconds() / 60)
+                open_dt = datetime.combine(arrival.date(), hours.open_time)
+                if arrival < open_dt:
+                    wait_minutes = int((open_dt - arrival).total_seconds() / 60)
                     if wait_minutes <= 90:
-                        current_time = open_dt
+                        arrival = open_dt
                     else:
                         triaged.append(
                             TriagedLocation(
@@ -141,12 +141,12 @@ class Scheduler:
                         continue
 
             if hours and not hours.is_closed:
-                close_dt = datetime.combine(current_time.date(), hours.close_time)
+                close_dt = datetime.combine(arrival.date(), hours.close_time)
                 if hours.close_time < hours.open_time:
                     close_dt += timedelta(days=1)
-                departure = current_time + timedelta(minutes=visit_duration)
+                departure = arrival + timedelta(minutes=visit_duration)
                 if departure > close_dt:
-                    available = int((close_dt - current_time).total_seconds() / 60)
+                    available = int((close_dt - arrival).total_seconds() / 60)
                     if available >= MIN_USEFUL_VISIT_MIN:
                         visit_duration = available
                     else:
@@ -162,7 +162,7 @@ class Scheduler:
                         )
                         continue
 
-            departure = current_time + timedelta(minutes=visit_duration)
+            departure = arrival + timedelta(minutes=visit_duration)
             if departure > end_dt:
                 triaged.append(
                     TriagedLocation(
@@ -179,18 +179,19 @@ class Scheduler:
             stop = ScheduleStop(
                 order=order_counter,
                 location=location,
-                arrival_time=current_time.strftime("%H:%M"),
+                arrival_time=arrival.strftime("%H:%M"),
                 departure_time=departure.strftime("%H:%M"),
                 duration_minutes=visit_duration,
-                transit_to_next=transit_leg,
                 description=location.description,
             )
 
             if stops and transit_leg:
                 stops[-1].transit_to_next = transit_leg
+                total_transit += transit_leg.duration_minutes
 
             stops.append(stop)
             current_time = departure
+            prev_name = location.name
             total_visit += visit_duration
             order_counter += 1
 
@@ -401,7 +402,15 @@ class Scheduler:
             kept: list[ScheduleStop] = []
             for stop in stops:
                 arr = self._time_str_to_minutes(stop.arrival_time)
-                if arr > end_minutes:
+                if arr >= end_minutes:
+                    if not stop.is_meal_stop:
+                        day_plan.triaged_locations.append(
+                            TriagedLocation(
+                                location=stop.location,
+                                reason="Pushed past end time after meal breaks",
+                                criteria=TriageCriteria.GEOGRAPHIC,
+                            )
+                        )
                     continue
                 dep = self._time_str_to_minutes(stop.departure_time)
                 if dep > end_minutes:
